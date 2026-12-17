@@ -28,7 +28,7 @@ export default function ScrollTopFab({ showAfter = 600 }) {
       tabIndex={show ? 0 : -1}
       aria-hidden={!show}
     >
-      <ArrowUp size={22} strokeWidth={2.6} aria-hidden="true" />
+      <ArrowUp size={28} strokeWidth={2.6} aria-hidden="true" />
     </button>
   );
 }
