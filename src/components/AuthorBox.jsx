@@ -1,4 +1,5 @@
-import { BadgeCheck, BookOpen, Download, ShieldCheck, Sparkles, Youtube, Send, Globe } from 'lucide-react';
+import { useState } from 'react';
+import { BadgeCheck, ChevronDown, BookOpen, Download, ShieldCheck, Sparkles, Youtube, Send, Globe } from 'lucide-react';
 import { AUTHOR } from '../data/site';
 import { img } from '../data/images';
 
@@ -24,63 +25,82 @@ const SOCIALS = [
 ];
 
 export default function AuthorBox() {
+  const [open, setOpen] = useState(false);
   const fullName = `${AUTHOR.firstName} ${AUTHOR.lastName}`;
   const socials = SOCIALS.filter((s) => AUTHOR.socials[s.key]);
+
+  // The whole top row toggles; the chevron is the real (keyboard-focusable) button,
+  // and its click bubbles up to this handler.
+  const toggle = () => setOpen((o) => !o);
 
   return (
     <section className="section section--tight" aria-labelledby="author-title">
       <div className="container">
-        <article className="author-box">
-          <div className="author-box__top">
-            <div className="author-box__photo">
-              <div className="author-box__frame">
+        <article className="author-card" data-open={open ? 'true' : 'false'}>
+          <div className="author-card__head" onClick={toggle}>
+            <div className="author-card__photo">
+              <div className="author-card__frame">
                 {AUTHOR.photo ? (
-                  <img src={img(AUTHOR.photo)} alt={`${fullName}, ${AUTHOR.role}`} loading="lazy" decoding="async" />
+                  <img src={img(AUTHOR.photo)} alt={`${fullName}, ${AUTHOR.role}`} width="500" height="600" loading="lazy" decoding="async" />
                 ) : (
                   <PortraitPlaceholder label={fullName} />
                 )}
               </div>
             </div>
 
-            <div className="author-box__content">
-              <p id="author-title" className="author-box__eyebrow">
-                About the Author
-              </p>
-              <h2 className="author-box__name">
+            <div className="author-card__intro">
+              <p className="author-card__eyebrow">About the Author</p>
+              <h2 id="author-title" className="author-card__name">
                 <span>{AUTHOR.firstName.toUpperCase()}</span>{' '}
                 <span className="text-green">{AUTHOR.lastName.toUpperCase()}</span>
-                <BadgeCheck className="author-box__badge" size={26} aria-label="Verified author" />
+                <BadgeCheck className="author-card__badge" size={24} aria-label="Verified author" />
               </h2>
-              <p className="author-box__role">{AUTHOR.role}</p>
-              <p className="author-box__bio">{AUTHOR.bio}</p>
-              {socials.length > 0 && (
-                <ul className="author-box__socials" aria-label={`${fullName} on social media`}>
-                  {socials.map(({ key, label, icon: Icon }) => (
-                    <li key={key}>
-                      <a href={AUTHOR.socials[key]} target="_blank" rel="noopener noreferrer me" aria-label={`${fullName} on ${label}`}>
-                        <Icon width={18} height={18} />
-                      </a>
+              <p className="author-card__role">{AUTHOR.role}</p>
+            </div>
+
+            <div className="author-card__art" aria-hidden="true">
+              <CasinoArt />
+            </div>
+
+            <button
+              type="button"
+              className="author-card__toggle"
+              aria-expanded={open}
+              aria-controls="author-panel"
+              aria-label={open ? `Hide full profile of ${fullName}` : `Show full profile of ${fullName}`}
+            >
+              <ChevronDown size={24} strokeWidth={2.6} aria-hidden="true" />
+            </button>
+          </div>
+
+          <div id="author-panel" className="author-card__panel" role="region" aria-labelledby="author-title">
+            <div className="author-card__panel-inner">
+              <div className="author-card__body">
+                <p className="author-card__bio">{AUTHOR.bio}</p>
+                {socials.length > 0 && (
+                  <ul className="author-card__socials" aria-label={`${fullName} on social media`}>
+                    {socials.map(({ key, label, icon: Icon }) => (
+                      <li key={key}>
+                        <a href={AUTHOR.socials[key]} target="_blank" rel="noopener noreferrer me" aria-label={`${fullName} on ${label}`}>
+                          <Icon width={18} height={18} />
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                <ul className="author-card__highlights">
+                  {HIGHLIGHTS.map(({ icon: Icon, label }) => (
+                    <li key={label}>
+                      <span className="icon-tile">
+                        <Icon size={20} aria-hidden="true" />
+                      </span>
+                      {label}
                     </li>
                   ))}
                 </ul>
-              )}
-            </div>
-
-            <div className="author-box__art" aria-hidden="true">
-              <CasinoArt />
+              </div>
             </div>
           </div>
-
-          <ul className="author-box__highlights">
-            {HIGHLIGHTS.map(({ icon: Icon, label }) => (
-              <li key={label}>
-                <span className="icon-tile">
-                  <Icon size={20} aria-hidden="true" />
-                </span>
-                {label}
-              </li>
-            ))}
-          </ul>
         </article>
       </div>
     </section>

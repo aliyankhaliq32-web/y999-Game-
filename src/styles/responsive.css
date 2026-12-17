@@ -67,18 +67,6 @@
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .author-box__top {
-    grid-template-columns: 220px 1fr;
-  }
-
-  .author-box__art {
-    display: none;
-  }
-
-  .author-box__highlights {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
   .footer__grid {
     grid-template-columns: 1.5fr 1fr 1fr 1fr;
     gap: 28px;
@@ -311,34 +299,6 @@
 
   .start-here__time {
     display: none;
-  }
-
-  .author-box {
-    padding: 24px 18px;
-  }
-
-  .author-box__top {
-    grid-template-columns: 1fr;
-    gap: 22px;
-    text-align: center;
-  }
-
-  .author-box__photo {
-    width: 200px;
-    margin-inline: auto;
-  }
-
-  .author-box__name,
-  .author-box__socials {
-    justify-content: center;
-  }
-
-  .author-box__bio {
-    margin-inline: auto;
-  }
-
-  .author-box__highlights {
-    grid-template-columns: 1fr;
   }
 
   .app-showcase__grid {
