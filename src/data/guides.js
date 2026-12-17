@@ -1,132 +1,517 @@
-import { Rocket, Cherry, Lightbulb, Smartphone, LayoutGrid, ShieldCheck } from 'lucide-react';
+import {
+  Rocket,
+  Cherry,
+  Lightbulb,
+  Smartphone,
+  LayoutGrid,
+  ShieldCheck,
+  Spade,
+  Fish,
+  Gamepad2,
+  KeyRound,
+  AlertTriangle,
+  BookA,
+  Gift,
+} from 'lucide-react';
 
+/**
+ * Guide articles. Content is general, educational information about online
+ * gaming. It does not describe platform-specific rules, bonuses or payments.
+ */
 export const guides = [
   {
     slug: 'how-to-get-started',
     title: 'How to Get Started',
     icon: Rocket,
-    readTime: '3 min read',
+    topic: 'Basics',
+    readTime: '5 min read',
     excerpt: 'A simple walkthrough of the Y999 Game website: where things are and how to find what you need.',
+    intro:
+      'New to Y999 Game? This guide walks you through the website step by step so you can find game categories, read helpful articles and get answers without wasting time.',
     sections: [
       {
         heading: 'Find your way around',
-        body: 'The main menu at the top of every page links to Games, Guide, Safety, FAQ, About and Contact. On phones, tap the menu icon in the top-right corner to open the same links.',
+        body: 'The main menu at the top of every page links to Games, Guide, Safety, FAQ, About and Contact. On phones and small tablets, tap the menu icon in the top-right corner to open the same links. The Y999 logo always takes you back to the homepage.',
+      },
+      {
+        heading: 'Use search to save time',
+        body: 'Tap the search icon in the header and type a word such as “slot”, “card” or “puzzle”. You will be taken straight to the Games page with matching results already filtered.',
       },
       {
         heading: 'Browse game categories',
-        body: 'The Games page groups content into categories such as Slot, Mini, Card and Fishing games. Use the search box or the filter buttons to narrow the list quickly.',
+        body: 'The Games page groups content into eight categories: Hot, Slot, Mini, Card, Fishing, Arcade, Adventure and Puzzle games. Use the filter buttons to show one category at a time, or combine a filter with a search term to narrow things down further.',
       },
       {
         heading: 'Learn before you play',
-        body: 'Read the guides in this section to understand how each game type works, and review the Responsible Gaming page so you can set sensible limits from day one.',
+        body: 'Each game type works differently. Some are based purely on chance, while others reward practice and strategy. Reading the matching guide first helps you understand what to expect and choose games you will genuinely enjoy.',
       },
+      {
+        heading: 'Set your limits from day one',
+        body: 'Before playing on any gaming platform, decide how much time and money you are comfortable spending. Our Responsible Gaming page explains simple habits that keep gaming fun and under your control.',
+      },
+    ],
+    takeaways: [
+      'Use the main menu or the search icon to move around quickly.',
+      'Filter the Games page by category to focus on what interests you.',
+      'Read the guide for a game type before you try it.',
+      'Set time and spending limits before you start.',
     ],
   },
   {
     slug: 'understanding-slot-games',
     title: 'Understanding Slot Games',
     icon: Cherry,
-    readTime: '4 min read',
+    topic: 'Game types',
+    readTime: '6 min read',
     excerpt: 'Reels, paylines, symbols and features: the basic ideas behind slot games, explained clearly.',
+    intro:
+      'Slot games are one of the most recognisable types of online game. They are simple to start, but it helps to understand the main terms and, most importantly, that every result is random.',
     sections: [
       {
         heading: 'Reels and symbols',
-        body: 'A slot game shows rows of symbols on spinning reels. Classic designs use symbols like 7s, cherries and BAR icons, while modern designs often follow a theme.',
+        body: 'A slot game shows columns of symbols, called reels, that spin and stop. Classic designs use symbols such as 7s, cherries, bells and BAR icons, while modern slots usually follow a theme like adventure, fruit, space or mythology.',
       },
       {
-        heading: 'Paylines',
-        body: 'A payline is a pattern across the reels. A result is decided by which symbols land on those lines. The number and shape of paylines differ between games.',
+        heading: 'Paylines and ways to win',
+        body: 'A payline is a line across the reels. A result is decided by which symbols land on those lines. Some games have a few fixed lines, others have dozens, and some use a “ways” system where matching symbols on neighbouring reels count in any position.',
+      },
+      {
+        heading: 'Special symbols and features',
+        body: 'Many slots include special symbols. A wild usually substitutes for other symbols, while a scatter can trigger a feature no matter where it lands. Features such as free spins or bonus rounds vary from game to game, so always read the game’s own information screen.',
+      },
+      {
+        heading: 'Volatility and RTP',
+        body: 'Volatility describes how a game tends to behave: low-volatility games give smaller results more often, high-volatility games give larger results less often. RTP (return to player) is a long-term theoretical percentage calculated over a very large number of spins. It does not predict what happens in a single session.',
       },
       {
         heading: 'Results are random',
-        body: 'Slot outcomes are random. There is no pattern, timing trick or system that can predict the next result, so treat every spin as entertainment, not income.',
+        body: 'Slot outcomes are produced randomly. There is no pattern, timing trick, “hot” machine or betting system that can predict or change the next result. Treat every spin as entertainment, never as a way to make money.',
       },
+    ],
+    takeaways: [
+      'Reels, symbols and paylines decide each result.',
+      'Wilds, scatters and features differ between games: read the info screen.',
+      'RTP is a long-term average, not a promise for one session.',
+      'No strategy can predict a random result.',
     ],
   },
   {
     slug: 'online-gaming-tips',
     title: 'Online Gaming Tips',
     icon: Lightbulb,
-    readTime: '3 min read',
+    topic: 'Tips',
+    readTime: '5 min read',
     excerpt: 'Practical habits that keep online gaming fun, safe and under your control.',
+    intro:
+      'A few simple habits make a big difference to how enjoyable online gaming feels. These tips apply to any platform and any type of game.',
     sections: [
       {
         heading: 'Plan your session',
-        body: 'Decide in advance how long you will play and stop when that time is up. Setting a phone timer is a simple way to stay on track.',
+        body: 'Decide in advance how long you will play and stop when that time is up. Setting a phone timer or alarm is an easy way to stay on track, especially late at night when time passes quickly.',
+      },
+      {
+        heading: 'Start with games you understand',
+        body: 'Choose games whose rules you already know, or take a few minutes to read how they work first. Understanding a game makes it more enjoyable and helps you avoid surprises.',
       },
       {
         heading: 'Keep your accounts secure',
-        body: 'Use strong, unique passwords, never share login codes and be cautious with links sent through messages or social media.',
+        body: 'Use strong, unique passwords and turn on two-step verification wherever it is offered. Never share login codes with anyone, including people claiming to be support staff.',
       },
       {
         heading: 'Take regular breaks',
-        body: 'Short breaks help you stay focused and make better decisions. Step away from the screen, stretch and drink some water.',
+        body: 'Short breaks help you stay focused and make clear decisions. Every 30 to 60 minutes, step away from the screen, stretch, rest your eyes and drink some water.',
       },
+      {
+        heading: 'Play when you feel good',
+        body: 'Avoid gaming when you are tired, stressed, upset or have been drinking alcohol. These states make it harder to keep to your limits and enjoy the experience.',
+      },
+    ],
+    takeaways: [
+      'Set a time limit and use an alarm to stick to it.',
+      'Learn a game’s rules before you play.',
+      'Protect accounts with strong passwords and two-step verification.',
+      'Take breaks and avoid playing when tired or upset.',
     ],
   },
   {
     slug: 'mobile-gaming-guide',
     title: 'Mobile Gaming Guide',
     icon: Smartphone,
-    readTime: '3 min read',
+    topic: 'Mobile',
+    readTime: '5 min read',
     excerpt: 'How to get a smooth, secure gaming experience on your phone or tablet.',
+    intro:
+      'Most people now browse and play on their phones. This guide covers how to keep mobile gaming smooth, secure and comfortable.',
     sections: [
       {
-        heading: 'Use a modern browser',
-        body: 'Keep your mobile browser updated for the best performance and the latest security fixes. This website works in any modern browser without an app.',
+        heading: 'Use a modern, updated browser',
+        body: 'Keep your phone’s operating system and browser updated for the best performance and the latest security fixes. This website works in any modern mobile browser without installing an app.',
       },
       {
         heading: 'Avoid unofficial downloads',
-        body: 'Do not install APK files or apps shared through unknown links. Unofficial downloads can contain malware or steal personal information.',
+        body: 'Do not install APK files or apps shared through unknown links, chat groups or pop-up ads. Unofficial downloads can contain malware, show fake login screens or steal personal information.',
+      },
+      {
+        heading: 'Use trusted networks',
+        body: 'Public Wi-Fi in cafés, stations or hotels can be insecure. Use mobile data or a trusted home network whenever you log in to an account or enter personal details.',
       },
       {
         heading: 'Watch your data and battery',
-        body: 'Games can use a lot of data and battery. Connect to trusted Wi-Fi when possible and avoid public networks for anything involving personal details.',
+        body: 'Games with rich graphics can use a lot of mobile data and battery. Lower the screen brightness, close apps you are not using and check your data usage in your phone settings.',
       },
+      {
+        heading: 'Look after your comfort',
+        body: 'Hold your phone at eye level when you can, use a comfortable grip and take regular breaks to rest your eyes, hands and neck. Turning on night mode in the evening can also reduce eye strain.',
+      },
+    ],
+    takeaways: [
+      'Keep your phone and browser up to date.',
+      'Never install apps or APKs from unknown links.',
+      'Avoid public Wi-Fi for logins and personal details.',
+      'Manage data, battery and screen time.',
     ],
   },
   {
     slug: 'exploring-game-categories',
     title: 'Exploring Game Categories',
     icon: LayoutGrid,
-    readTime: '4 min read',
+    topic: 'Game types',
+    readTime: '6 min read',
     excerpt: 'From slots to puzzles, a quick look at what makes each gaming category different.',
+    intro:
+      'Y999 Game organises content into eight categories. Knowing what makes each one different helps you pick games that match your mood and the time you have.',
     sections: [
       {
-        heading: 'Luck-based categories',
-        body: 'Slot games and many hot games are mostly chance-based. They are quick to learn, and results cannot be influenced by skill.',
+        heading: 'Chance-based categories',
+        body: 'Slot games and many titles in Hot Games are mostly chance-based. They are quick to learn and fast-paced, and skill does not change the outcome. They suit players who want simple, light entertainment.',
       },
       {
-        heading: 'Skill and strategy',
-        body: 'Card, puzzle and some arcade games reward focus, planning and practice. They are a good fit if you enjoy thinking ahead.',
+        heading: 'Skill and strategy categories',
+        body: 'Card games, puzzle games and many arcade games reward focus, planning and practice. If you enjoy thinking ahead, learning patterns and improving over time, these categories are a good fit.',
       },
       {
-        heading: 'Casual fun',
-        body: 'Mini games and fishing games are designed for short, light sessions with simple controls and colourful visuals.',
+        heading: 'Casual and quick categories',
+        body: 'Mini games are designed for short sessions with simple controls, making them ideal for a quick break. Fishing games combine colourful visuals with easy, arcade-style shooting action.',
       },
+      {
+        heading: 'Story and exploration',
+        body: 'Adventure games focus on progress: exploring new areas, completing quests and unlocking levels. They usually take longer to play, so they suit relaxed sessions when you have more time.',
+      },
+      {
+        heading: 'Finding what suits you',
+        body: 'Try a few categories and notice which ones you genuinely enjoy. There is no “best” category: the right choice is the one that feels fun and fits comfortably within your limits.',
+      },
+    ],
+    takeaways: [
+      'Slot and hot games are mostly chance-based.',
+      'Card, puzzle and arcade games reward skill and practice.',
+      'Mini and fishing games are built for short, casual sessions.',
+      'Adventure games suit longer, relaxed play.',
     ],
   },
   {
     slug: 'responsible-gaming',
     title: 'Responsible Gaming',
     icon: ShieldCheck,
-    readTime: '3 min read',
+    topic: 'Safety',
+    readTime: '5 min read',
     excerpt: 'Why limits matter and the simple steps that keep gaming a healthy form of entertainment.',
+    intro:
+      'Responsible gaming means keeping gaming fun, balanced and within limits you have chosen. These steps help you stay in control.',
     sections: [
       {
         heading: 'Entertainment first',
-        body: 'Gaming should be fun. If it stops feeling like entertainment, or starts to cause stress, it is a good moment to pause.',
+        body: 'Gaming should be fun. If it stops feeling like entertainment, starts causing stress or becomes the main way you deal with boredom or worry, it is a good moment to pause.',
       },
       {
         heading: 'Set clear limits',
-        body: 'Decide on a time and spending limit before you start and stick to it. Never play with money you need for everyday costs.',
+        body: 'Decide on a time and spending limit before you start, and stick to it. Never play with money you need for rent, bills, food or savings, and never borrow money to play.',
+      },
+      {
+        heading: 'Never chase losses',
+        body: 'Trying to win back money you have lost usually leads to spending more than planned. Accept losses as the cost of entertainment and end the session when you reach your limit.',
+      },
+      {
+        heading: 'Keep a balance',
+        body: 'Make sure gaming does not replace sleep, work, study, exercise or time with family and friends. A healthy routine leaves room for many different activities.',
       },
       {
         heading: 'Know when to ask for help',
-        body: 'If gaming is affecting your health, finances or relationships, talk to someone you trust or contact a local support organisation.',
+        body: 'If gaming is affecting your health, finances or relationships, talk to someone you trust or contact a local support organisation. Asking for help early is a sign of strength.',
       },
+    ],
+    takeaways: [
+      'Play for fun, not to make money.',
+      'Set time and money limits before you start.',
+      'Never chase losses or borrow to play.',
+      'Reach out for support if gaming stops being fun.',
+    ],
+  },
+  {
+    slug: 'card-games-explained',
+    title: 'Card Games Explained',
+    icon: Spade,
+    topic: 'Game types',
+    readTime: '5 min read',
+    excerpt: 'Hands, rankings and table basics: a beginner-friendly introduction to online card games.',
+    intro:
+      'Card games are among the oldest forms of entertainment. Online versions keep the familiar rules while adding clear layouts and helpful prompts.',
+    sections: [
+      {
+        heading: 'The standard deck',
+        body: 'Most card games use a standard 52-card deck with four suits: spades, hearts, diamonds and clubs. Each suit has cards from 2 to 10 plus the Jack, Queen, King and Ace. Some games add jokers or use several decks.',
+      },
+      {
+        heading: 'Hands and rankings',
+        body: 'Many card games are about building the best “hand”, a group of cards that follow a ranking. Learning which hands beat others is the first step to understanding any card game.',
+      },
+      {
+        heading: 'Luck and skill together',
+        body: 'The cards you receive are random, but decisions such as which cards to keep or when to fold can matter. This mix of luck and skill is what makes card games interesting.',
+      },
+      {
+        heading: 'Learn one game at a time',
+        body: 'Rules differ between card games, even ones that look similar. Focus on one game, read its rules carefully and practise in a relaxed way before trying another.',
+      },
+      {
+        heading: 'Keep it friendly',
+        body: 'If a card game includes chat or other players, stay respectful, never share personal information and report anyone who behaves inappropriately.',
+      },
+    ],
+    takeaways: [
+      'A standard deck has 52 cards in four suits.',
+      'Learn hand rankings before playing.',
+      'Card games mix random deals with player decisions.',
+      'Master one game’s rules before moving to another.',
+    ],
+  },
+  {
+    slug: 'fishing-games-explained',
+    title: 'Fishing Games Explained',
+    icon: Fish,
+    topic: 'Game types',
+    readTime: '4 min read',
+    excerpt: 'Colourful underwater worlds and arcade-style action: how fishing games usually work.',
+    intro:
+      'Fishing games are arcade-style games set in bright underwater scenes. They are easy to pick up and popular for their colourful visuals.',
+    sections: [
+      {
+        heading: 'The basic idea',
+        body: 'In most fishing games you control a cannon or similar tool at the edge of the screen and aim at fish and sea creatures swimming past. Different creatures have different values and behaviours.',
+      },
+      {
+        heading: 'Simple controls',
+        body: 'Aiming is usually done by tapping or clicking where you want to shoot. Many games also let you change the power of each shot, which affects how much each shot costs in that game.',
+      },
+      {
+        heading: 'Special creatures and events',
+        body: 'Larger creatures and “boss” characters often appear for a limited time. Some games include special events or effects. Every game is different, so check its own rules screen.',
+      },
+      {
+        heading: 'Watch your pace',
+        body: 'Fishing games are fast and it is easy to keep tapping without noticing how much you are using. Keep an eye on your balance and session time, and stop when you reach your limit.',
+      },
+    ],
+    takeaways: [
+      'Aim at swimming creatures with simple tap or click controls.',
+      'Creatures have different values and behaviours.',
+      'Read each game’s rules screen for its specific features.',
+      'The fast pace makes limits especially important.',
+    ],
+  },
+  {
+    slug: 'mini-games-quick-guide',
+    title: 'Mini Games Quick Guide',
+    icon: Gamepad2,
+    topic: 'Game types',
+    readTime: '4 min read',
+    excerpt: 'Short, simple and fun: what mini games are and how to enjoy them in a few minutes.',
+    intro:
+      'Mini games are small games built for short sessions. They are a great choice when you only have a few minutes to relax.',
+    sections: [
+      {
+        heading: 'What makes a mini game',
+        body: 'Mini games usually have one simple goal, a few clear rules and rounds that last seconds or minutes. Common styles include tapping, matching, guessing and timing challenges.',
+      },
+      {
+        heading: 'Easy to learn',
+        body: 'Because the rules are simple, you can usually understand a mini game within a round or two. This makes them friendly for beginners and players who prefer light entertainment.',
+      },
+      {
+        heading: 'Quick rounds add up',
+        body: 'Short rounds can make it easy to keep playing “just one more”. Decide on a number of rounds or a time limit before you begin.',
+      },
+      {
+        heading: 'Perfect for breaks',
+        body: 'Mini games fit naturally into short breaks, but they work best as a break from other activities, not a replacement for rest, sleep or time with others.',
+      },
+    ],
+    takeaways: [
+      'Mini games have simple goals and short rounds.',
+      'They are beginner-friendly and quick to learn.',
+      'Set a round or time limit to avoid “just one more”.',
+    ],
+  },
+  {
+    slug: 'account-security-basics',
+    title: 'Account Security Basics',
+    icon: KeyRound,
+    topic: 'Safety',
+    readTime: '5 min read',
+    excerpt: 'Strong passwords, two-step verification and other simple ways to protect your gaming accounts.',
+    intro:
+      'Your gaming accounts can hold personal details and payment information. A few security basics go a long way in keeping them safe.',
+    sections: [
+      {
+        heading: 'Create strong, unique passwords',
+        body: 'Use a long password, ideally 12 characters or more, that mixes words, numbers and symbols. Never reuse the same password across different websites, so one leak cannot unlock everything.',
+      },
+      {
+        heading: 'Use a password manager',
+        body: 'A password manager can create and remember strong passwords for you. Many phones and browsers include one built in.',
+      },
+      {
+        heading: 'Turn on two-step verification',
+        body: 'Two-step verification adds a second check, such as a code sent to your phone, when you log in. Even if someone learns your password, they still cannot get in without that code.',
+      },
+      {
+        heading: 'Never share codes',
+        body: 'Real support teams will never ask for your password or one-time codes. If someone asks, even if they say they are from a gaming platform, stop and do not reply.',
+      },
+      {
+        heading: 'Log out on shared devices',
+        body: 'Always log out when using a shared or public computer or phone, and do not let browsers save your password on devices other people use.',
+      },
+    ],
+    takeaways: [
+      'Use long, unique passwords for every account.',
+      'Turn on two-step verification wherever possible.',
+      'Never share passwords or one-time codes with anyone.',
+      'Log out on shared devices.',
+    ],
+  },
+  {
+    slug: 'spotting-scams-and-fake-apps',
+    title: 'Spotting Scams and Fake Apps',
+    icon: AlertTriangle,
+    topic: 'Safety',
+    readTime: '5 min read',
+    excerpt: 'Learn the warning signs of fake gaming apps, phishing links and “guaranteed win” offers.',
+    intro:
+      'Scammers often target gaming fans with fake apps, copycat websites and unrealistic promises. Knowing the warning signs helps you stay safe.',
+    sections: [
+      {
+        heading: '“Guaranteed wins” are always fake',
+        body: 'No one can guarantee wins, sell “winning patterns” or predict random results. Anyone offering hacks, tricks or secret methods for money is running a scam.',
+      },
+      {
+        heading: 'Check website addresses carefully',
+        body: 'Copycat websites often use addresses that look almost right, with an extra letter, a dash or a different ending. Type addresses yourself or use saved bookmarks instead of clicking links in messages.',
+      },
+      {
+        heading: 'Be wary of APK links',
+        body: 'Apps shared as APK files through chat groups, social media or pop-up ads are a common way to spread malware. Only download from official, trusted sources.',
+      },
+      {
+        heading: 'Watch for pressure and urgency',
+        body: 'Messages that say “act now”, “your account will be blocked” or “limited offer, pay today” are designed to rush you. Slow down, and check through official channels before doing anything.',
+      },
+      {
+        heading: 'What to do if something feels wrong',
+        body: 'Stop, do not send money or codes, change your passwords and contact the official platform through its verified website. If you have lost money, contact your bank and local authorities.',
+      },
+    ],
+    takeaways: [
+      'Anyone promising guaranteed wins is a scammer.',
+      'Double-check website addresses before logging in.',
+      'Avoid APK files from unknown links.',
+      'Urgency and pressure are warning signs.',
+    ],
+  },
+  {
+    slug: 'gaming-terms-glossary',
+    title: 'Gaming Terms Glossary',
+    icon: BookA,
+    topic: 'Basics',
+    readTime: '6 min read',
+    excerpt: 'Simple explanations of common online gaming terms, from RTP and volatility to wilds and scatters.',
+    intro:
+      'Online gaming has its own vocabulary. This glossary explains common terms in plain language so you can understand game information screens with confidence.',
+    sections: [
+      {
+        heading: 'RTP (Return to Player)',
+        body: 'A theoretical percentage that shows how a game is designed to behave over a very large number of plays. It is a long-term average and does not predict the result of any single session.',
+      },
+      {
+        heading: 'Volatility',
+        body: 'Describes how results tend to be spread out. Low volatility means smaller, more frequent results; high volatility means larger, less frequent results.',
+      },
+      {
+        heading: 'Payline',
+        body: 'A line across the reels of a slot game. Matching symbols along a payline decide the result of a spin.',
+      },
+      {
+        heading: 'Wild and Scatter',
+        body: 'A wild symbol usually substitutes for other symbols. A scatter symbol can often trigger a feature wherever it lands on the reels.',
+      },
+      {
+        heading: 'RNG (Random Number Generator)',
+        body: 'The system that produces random results in digital games. It makes sure each outcome is independent of the ones before it.',
+      },
+      {
+        heading: 'Session',
+        body: 'One continuous period of play, from when you start to when you stop. Setting session limits is a key part of responsible gaming.',
+      },
+    ],
+    takeaways: [
+      'RTP and volatility describe long-term behaviour only.',
+      'Wilds substitute; scatters often trigger features.',
+      'RNG means every result is independent and random.',
+    ],
+  },
+  {
+    slug: 'understanding-game-bonuses',
+    title: 'Understanding Game Bonuses',
+    icon: Gift,
+    topic: 'Basics',
+    readTime: '6 min read',
+    excerpt: 'Welcome offers, free spins, wagering requirements and fake bonus scams: how gaming bonuses generally work.',
+    intro:
+      'Many online gaming platforms advertise bonuses and promotions. This guide explains the common types in general terms, what to check in the terms, and how to spot bonus offers that are too good to be true. We do not list specific Y999 bonus amounts, because we only publish information we can verify.',
+    sections: [
+      {
+        heading: 'Common types of bonuses',
+        body: 'Platforms often use a few familiar bonus types: welcome bonuses for new players, deposit match offers that add a percentage on top of a deposit, free spins on selected slot games, cashback that returns a small share of losses over a period, and loyalty or VIP rewards for regular players. Each platform decides its own offers, and they can change at any time.',
+      },
+      {
+        heading: 'Wagering requirements',
+        body: 'Most bonuses come with wagering (or “playthrough”) requirements. This means bonus funds must be played a set number of times before any winnings can be withdrawn. For example, a 20x requirement on a 100 bonus means 2,000 must be wagered first. High requirements make a bonus much harder to use than it first appears.',
+      },
+      {
+        heading: 'Other terms to check',
+        body: 'Before accepting any bonus, read the full terms: the minimum deposit, the expiry date, which games count towards wagering, the maximum bet allowed while the bonus is active, and any cap on how much can be won or withdrawn. If the terms are missing or unclear, it is safer to skip the offer.',
+      },
+      {
+        heading: 'Where to find real bonus information',
+        body: 'Only trust bonus details shown on a platform’s official website or official app. Offers posted by unknown pages, social media accounts or chat groups may be outdated, exaggerated or completely fake.',
+      },
+      {
+        heading: 'Spotting fake bonus offers',
+        body: 'Be very careful with messages promising huge free bonuses, “guaranteed” winnings or bonuses that require you to share your password, one-time code or to pay a “release fee” first. These are classic scam tactics. A real bonus never requires you to hand over login codes.',
+      },
+      {
+        heading: 'Bonuses and responsible gaming',
+        body: 'A bonus is a marketing tool, not free money. Never deposit more than you planned just to unlock an offer, and do not let a bonus encourage you to play longer than you intended.',
+      },
+    ],
+    takeaways: [
+      'Common bonuses include welcome, deposit match, free spins, cashback and loyalty rewards.',
+      'Wagering requirements decide how hard a bonus is to use: always check them.',
+      'Only trust bonus details from official platform sources.',
+      'Offers asking for codes, passwords or “release fees” are scams.',
     ],
   },
 ];
 
 export const getGuide = (slug) => guides.find((g) => g.slug === slug);
+export const guideTopics = ['All', ...new Set(guides.map((g) => g.topic))];

@@ -1,6 +1,8 @@
 import { ArrowRight, Sparkles } from 'lucide-react';
 import Button from './Button';
 import { HeroArt } from './Illustrations';
+import { categories } from '../data/games';
+import { guides } from '../data/guides';
 
 export default function Hero() {
   return (
@@ -28,10 +30,10 @@ export default function Hero() {
           </div>
           <ul className="hero__stats" aria-label="Highlights">
             <li>
-              <strong>8</strong> Game categories
+              <strong>{categories.length}</strong> Game categories
             </li>
             <li>
-              <strong>6</strong> Helpful guides
+              <strong>{guides.length}</strong> Helpful guides
             </li>
             <li>
               <strong>100%</strong> Mobile-friendly

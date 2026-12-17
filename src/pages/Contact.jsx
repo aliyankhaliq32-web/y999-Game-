@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Mail, Clock, HelpCircle, CheckCircle2, AlertCircle, Send } from 'lucide-react';
+import { Mail, Clock, HelpCircle, CheckCircle2, AlertCircle, Send, ShieldAlert, BookOpen, LayoutGrid, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import PageHeader from '../components/PageHeader';
 import Button from '../components/Button';
@@ -180,6 +180,56 @@ export default function Contact() {
           </aside>
         </div>
       </section>
+
+      <section className="section section--alt" aria-labelledby="before-title">
+        <div className="container">
+          <div className="section__head">
+            <div>
+              <span className="eyebrow">Helpful links</span>
+              <h2 id="before-title" className="section__title">
+                Before you get in touch
+              </h2>
+              <p className="section__subtitle">Your answer may already be on the site. These pages cover the most common topics.</p>
+            </div>
+          </div>
+          <div className="grid grid--4">
+            {HELP_LINKS.map(({ icon: Icon, title, text, to }) => (
+              <Link key={title} to={to} className="card feature-card help-link">
+                <span className="icon-tile" aria-hidden="true">
+                  <Icon size={24} />
+                </span>
+                <h3 className="card__title">{title}</h3>
+                <p className="card__text">{text}</p>
+                <span className="text-link">
+                  Open <ArrowRight size={16} aria-hidden="true" />
+                </span>
+              </Link>
+            ))}
+          </div>
+
+          <div className="prose prose--boxed">
+            <h2>Tips for a helpful message</h2>
+            <ul className="mini-list">
+              <li>
+                <CheckCircle2 size={15} aria-hidden="true" /> Use a clear subject, for example “Question about slot game guide”.
+              </li>
+              <li>
+                <CheckCircle2 size={15} aria-hidden="true" /> Describe your question in a few sentences and mention the page it relates to.
+              </li>
+              <li>
+                <CheckCircle2 size={15} aria-hidden="true" /> Never include passwords, one-time codes, bank details or ID documents.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
     </>
   );
 }
+
+const HELP_LINKS = [
+  { icon: HelpCircle, title: 'FAQ', text: 'Answers about the site, game categories, accounts, privacy and safety.', to: '/faq' },
+  { icon: BookOpen, title: 'Game Guide', text: 'Step-by-step articles on game types, mobile gaming and security.', to: '/guide' },
+  { icon: ShieldAlert, title: 'Spotting scams', text: 'Learn how to recognise fake apps, phishing links and false promises.', to: '/guide/spotting-scams-and-fake-apps' },
+  { icon: LayoutGrid, title: 'Game categories', text: 'Explore every Y999 gaming category with clear explanations.', to: '/games' },
+];

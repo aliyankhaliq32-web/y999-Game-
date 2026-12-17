@@ -1,6 +1,6 @@
 import { useCallback, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { Search, X, Info, SearchX } from 'lucide-react';
+import { Search, X, Info, SearchX, Check } from 'lucide-react';
 import PageHeader from '../components/PageHeader';
 import GameCard from '../components/GameCard';
 import Button from '../components/Button';
@@ -33,7 +33,8 @@ export default function Games() {
 
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return games.filter((g) => {
+    const order = (g) => categories.findIndex((c) => c.id === g.category);
+    return [...games].sort((a, b) => order(a) - order(b) || a.id - b.id).filter((g) => {
       const inCat = activeCat === 'all' || g.category === activeCat;
       if (!inCat) return false;
       if (!q) return true;
@@ -134,6 +135,53 @@ export default function Games() {
               </Button>
             </div>
           )}
+        </div>
+      </section>
+
+      <section className="section section--alt" aria-labelledby="explained-title">
+        <div className="container">
+          <div className="section__head">
+            <div>
+              <span className="eyebrow">Learn more</span>
+              <h2 id="explained-title" className="section__title">
+                Y999 game categories explained
+              </h2>
+              <p className="section__subtitle">
+                Not sure where to start? Here is what makes each category different and who it suits best.
+              </p>
+            </div>
+          </div>
+          <div className="explain-list">
+            {categories.map((c) => (
+              <article key={c.id} className="card explain-item" id={`about-${c.id}`}>
+                <div className="explain-item__head">
+                  <span className="icon-tile" aria-hidden="true">
+                    <c.icon size={24} />
+                  </span>
+                  <h3 className="card__title">{c.name}</h3>
+                </div>
+                <p className="card__text">{c.longDescription}</p>
+                <h4 className="explain-item__sub">Good for</h4>
+                <ul className="mini-list">
+                  {c.goodFor.map((g) => (
+                    <li key={g}>
+                      <Check size={16} aria-hidden="true" /> {g}
+                    </li>
+                  ))}
+                </ul>
+                <button
+                  type="button"
+                  className="text-link explain-item__link"
+                  onClick={() => {
+                    updateParams({ category: c.id, q: '' });
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
+                >
+                  Show {c.name}
+                </button>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
 

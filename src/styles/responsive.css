@@ -41,6 +41,11 @@
     grid-template-columns: repeat(2, 1fr);
   }
 
+  .steps,
+  .tips-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
   .footer__grid {
     grid-template-columns: 1.5fr 1fr 1fr 1fr;
     gap: 28px;
@@ -87,8 +92,29 @@
   }
 
   .about-intro,
-  .contact-grid {
+  .contact-grid,
+  .intro-grid,
+  .faq-preview,
+  .start-here,
+  .faq-layout,
+  .two-col {
     grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .faq-nav {
+    position: static;
+  }
+
+  .faq-nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .faq-nav a {
+    gap: 8px;
+    border: 1px solid var(--border);
   }
 
   .contact-aside {
@@ -135,8 +161,15 @@
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .safety-list {
+  .safety-list,
+  .safety-split,
+  .explain-list,
+  .spotlight {
     grid-template-columns: 1fr;
+  }
+
+  .prose--boxed {
+    padding: 24px 20px;
   }
 
   .rg-banner {
@@ -194,8 +227,23 @@
 /* ----- Mobile ----- */
 @media (max-width: 600px) {
   .grid--3,
-  .grid--4 {
+  .grid--4,
+  .steps,
+  .tips-list {
     grid-template-columns: 1fr;
+  }
+
+  .start-here {
+    padding: 22px 18px;
+  }
+
+  .start-here__time {
+    display: none;
+  }
+
+  .spotlight__item {
+    flex-direction: column;
+    padding: 22px;
   }
 
   .tag-list {

@@ -1,10 +1,12 @@
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, Clock } from 'lucide-react';
+import { ArrowLeft, Clock, CheckCircle2, ShieldCheck } from 'lucide-react';
 import GuideCard from '../components/GuideCard';
 import { Thumb } from '../components/Illustrations';
 import usePageMeta from '../hooks/usePageMeta';
 import { getGuide, guides } from '../data/guides';
 import NotFound from './NotFound';
+
+const toId = (text) => text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
 
 export default function GuideArticle() {
   const { slug } = useParams();
@@ -18,7 +20,9 @@ export default function GuideArticle() {
 
   if (!guide) return <NotFound />;
 
-  const related = guides.filter((g) => g.slug !== slug).slice(0, 3);
+  const sameTopic = guides.filter((g) => g.slug !== slug && g.topic === guide.topic);
+  const others = guides.filter((g) => g.slug !== slug && g.topic !== guide.topic);
+  const related = [...sameTopic, ...others].slice(0, 3);
 
   return (
     <>
@@ -31,18 +35,50 @@ export default function GuideArticle() {
             <Thumb icon={guide.icon} label={`${guide.title} illustration`} />
             <div>
               <span className="guide-card__meta">
+                <span className="article__topic">{guide.topic}</span>
                 <Clock size={14} aria-hidden="true" /> {guide.readTime}
               </span>
               <h1 className="article__title">{guide.title}</h1>
-              <p className="article__lead">{guide.excerpt}</p>
+              <p className="article__lead">{guide.intro}</p>
             </div>
           </header>
+
+          <nav className="toc card" aria-label="In this guide">
+            <h2 className="toc__title">In this guide</h2>
+            <ol>
+              {guide.sections.map((s) => (
+                <li key={s.heading}>
+                  <a href={`#${toId(s.heading)}`}>{s.heading}</a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+
           {guide.sections.map((s) => (
-            <section key={s.heading} className="article__section">
+            <section key={s.heading} id={toId(s.heading)} className="article__section">
               <h2>{s.heading}</h2>
               <p>{s.body}</p>
             </section>
           ))}
+
+          <aside className="takeaways" aria-labelledby="takeaways-title">
+            <h2 id="takeaways-title">Key takeaways</h2>
+            <ul>
+              {guide.takeaways.map((t) => (
+                <li key={t}>
+                  <CheckCircle2 size={18} aria-hidden="true" /> {t}
+                </li>
+              ))}
+            </ul>
+          </aside>
+
+          <p className="article__note">
+            <ShieldCheck size={18} aria-hidden="true" />
+            <span>
+              This guide offers general information only. Always read the rules of any game or platform you use, and
+              play within the limits you set. See our <Link to="/safety">Responsible Gaming</Link> page for more.
+            </span>
+          </p>
         </div>
       </article>
 

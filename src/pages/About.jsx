@@ -1,4 +1,4 @@
-import { Target, LayoutGrid, MousePointerClick, Smartphone, CheckCircle2 } from 'lucide-react';
+import { Target, LayoutGrid, MousePointerClick, Smartphone, CheckCircle2, Eye, Scale, ShieldCheck, Zap } from 'lucide-react';
 import PageHeader from '../components/PageHeader';
 import Button from '../components/Button';
 import { AboutArt } from '../components/Illustrations';
@@ -21,6 +21,20 @@ const BLOCKS = [
     title: 'Mobile Accessibility',
     text: 'Most people browse on their phones, so every page is built mobile-first. The layout adapts to any screen size and works in modern browsers without downloading an app.',
   },
+];
+
+const VALUES = [
+  { icon: Eye, title: 'Clarity', text: 'Plain language, simple layouts and no clutter, so information is easy to find and understand.' },
+  { icon: Scale, title: 'Honesty', text: 'We clearly label demo content and never promise wins, bonuses or results we cannot verify.' },
+  { icon: ShieldCheck, title: 'Safety', text: 'Responsible gaming and online safety advice are part of every section of the site.' },
+  { icon: Zap, title: 'Speed', text: 'Lightweight pages and graphics mean the site loads quickly, even on slower mobile connections.' },
+];
+
+const PROCESS = [
+  { title: 'Research', text: 'We start with common questions players ask and the basics every beginner should know.' },
+  { title: 'Write simply', text: 'Each guide is written in short sections with clear headings and key takeaways.' },
+  { title: 'Check for honesty', text: 'We avoid platform-specific claims we cannot verify and label all example content.' },
+  { title: 'Keep it updated', text: 'Guides are reviewed and improved over time as gaming and online safety advice evolves.' },
 ];
 
 export default function About() {
@@ -50,6 +64,11 @@ export default function About() {
               Y999 Game brings together information about popular gaming categories in one clean, organised place.
               Whether you are new to online gaming or simply looking for clear explanations, our goal is to make the
               experience straightforward, transparent and enjoyable.
+            </p>
+            <p className="lead">
+              We started with a simple idea: online gaming information should be easy to read, honest and safe.
+              Many gaming websites are crowded with pop-ups and bold promises. We wanted the opposite, a calm, fast
+              and well-organised place to learn.
             </p>
             <p className="muted">
               This website is informational. It does not host real-money games, process payments or create user
@@ -87,6 +106,58 @@ export default function About() {
         </div>
       </section>
 
+      <section className="section" aria-labelledby="values-title">
+        <div className="container">
+          <div className="section__head section__head--center">
+            <div>
+              <span className="eyebrow">Our values</span>
+              <h2 id="values-title" className="section__title">
+                What we stand for
+              </h2>
+              <p className="section__subtitle">Four principles guide every page we build and every guide we write.</p>
+            </div>
+          </div>
+          <div className="grid grid--4">
+            {VALUES.map(({ icon: Icon, title, text }) => (
+              <article key={title} className="card feature-card">
+                <span className="icon-tile" aria-hidden="true">
+                  <Icon size={24} />
+                </span>
+                <h3 className="card__title">{title}</h3>
+                <p className="card__text">{text}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section section--alt" aria-labelledby="process-title">
+        <div className="container">
+          <div className="section__head">
+            <div>
+              <span className="eyebrow">Our content</span>
+              <h2 id="process-title" className="section__title">
+                How we create our guides
+              </h2>
+              <p className="section__subtitle">
+                Every Y999 game guide follows the same simple process to keep it useful and trustworthy.
+              </p>
+            </div>
+          </div>
+          <ol className="steps">
+            {PROCESS.map((p, i) => (
+              <li key={p.title} className="card step">
+                <span className="step__num" aria-hidden="true">
+                  {i + 1}
+                </span>
+                <h3 className="card__title">{p.title}</h3>
+                <p className="card__text">{p.text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
       <section className="section" aria-labelledby="cats-title">
         <div className="container">
           <div className="section__head">
@@ -113,6 +184,24 @@ export default function About() {
               </li>
             ))}
           </ul>
+        </div>
+      </section>
+
+      <section className="section section--tight" aria-labelledby="commit-title">
+        <div className="container">
+          <div className="rg-banner">
+            <span className="rg-banner__icon" aria-hidden="true">
+              <ShieldCheck size={36} />
+            </span>
+            <div className="rg-banner__text">
+              <h2 id="commit-title">Our commitment to responsible gaming</h2>
+              <p>
+                We believe gaming should always be entertainment for adults, played within clear limits. That belief
+                shapes everything on Y999 Game.
+              </p>
+            </div>
+            <Button to="/safety">Learn more</Button>
+          </div>
         </div>
       </section>
     </>
