@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { BookOpen, Clock, ShieldCheck } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { BookOpen, Clock, ShieldCheck, ArrowRight, Info } from 'lucide-react';
 import PageHeader from '../components/PageHeader';
 import GuideCard from '../components/GuideCard';
 import Button from '../components/Button';
@@ -8,6 +9,7 @@ import usePageMeta from '../hooks/usePageMeta';
 import { guides, guideTopics } from '../data/guides';
 
 const START_HERE = ['how-to-get-started', 'exploring-game-categories', 'responsible-gaming'];
+const ACCOUNT_GUIDES = ['how-to-download-safely', 'how-to-register-an-account', 'how-to-login-securely', 'how-to-deposit-safely'];
 
 export default function Guide() {
   usePageMeta({
@@ -20,6 +22,7 @@ export default function Guide() {
   const [topic, setTopic] = useState('All');
   const shown = topic === 'All' ? guides : guides.filter((g) => g.topic === topic);
   const starters = START_HERE.map((s) => guides.find((g) => g.slug === s));
+  const accountGuides = ACCOUNT_GUIDES.map((s) => guides.find((g) => g.slug === s));
 
   return (
     <>
@@ -66,6 +69,49 @@ export default function Guide() {
                 </li>
               ))}
             </ol>
+          </div>
+        </div>
+      </section>
+
+      <section className="section section--top-tight" aria-labelledby="account-title">
+        <div className="container">
+          <div className="section__head">
+            <div>
+              <span className="eyebrow">Account & payments</span>
+              <h2 id="account-title" className="section__title">
+                Download, register, log in and deposit safely
+              </h2>
+              <p className="section__subtitle">
+                Step-by-step safety guides for the four things every new player does first on any gaming platform.
+              </p>
+            </div>
+          </div>
+          <ol className="steps account-steps">
+            {accountGuides.map((g, i) => (
+              <li key={g.slug}>
+                <Link to={`/guide/${g.slug}`} className="card step account-step">
+                  <span className="step__num" aria-hidden="true">
+                    {i + 1}
+                  </span>
+                  <span className="icon-tile" aria-hidden="true">
+                    <g.icon size={24} />
+                  </span>
+                  <h3 className="card__title">{g.title}</h3>
+                  <p className="card__text">{g.excerpt}</p>
+                  <span className="text-link">
+                    Read guide <ArrowRight size={16} aria-hidden="true" />
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ol>
+          <div className="notice notice--spaced">
+            <Info size={18} aria-hidden="true" />
+            <p>
+              These guides explain safe, general steps that apply to most gaming platforms. Exact buttons, payment
+              methods and amounts differ between platforms, so always follow the instructions on the official
+              website or app. <strong>Never send money to “agents” or personal accounts.</strong>
+            </p>
           </div>
         </div>
       </section>

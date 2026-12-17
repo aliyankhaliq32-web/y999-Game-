@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { NavLink, useLocation, useNavigate } from 'react-router-dom';
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { Search, Menu, X, LogIn, UserPlus, Info } from 'lucide-react';
 import Logo from './Logo';
 import Button from './Button';
@@ -147,6 +147,15 @@ export default function Header() {
             connected.
           </p>
         </div>
+        <p className="modal__links">
+          Learn how to do this safely on any gaming platform:{' '}
+          <Link
+            to={demoAction === 'Register' ? '/guide/how-to-register-an-account' : '/guide/how-to-login-securely'}
+            onClick={() => setDemoAction(null)}
+          >
+            {demoAction === 'Register' ? 'How to Register an Account Safely' : 'How to Log In Securely'}
+          </Link>
+        </p>
         <Button block onClick={() => setDemoAction(null)}>
           Got it
         </Button>

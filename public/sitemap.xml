@@ -101,6 +101,26 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://www.your-domain.com/guide/how-to-download-safely</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.your-domain.com/guide/how-to-register-an-account</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.your-domain.com/guide/how-to-login-securely</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.your-domain.com/guide/how-to-deposit-safely</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://www.your-domain.com/privacy</loc>
     <lastmod>2026-12-17</lastmod>
     <priority>0.3</priority>

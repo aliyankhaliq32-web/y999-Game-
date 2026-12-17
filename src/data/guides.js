@@ -12,6 +12,10 @@ import {
   AlertTriangle,
   BookA,
   Gift,
+  Download,
+  UserPlus,
+  LogIn,
+  Wallet,
 } from 'lucide-react';
 
 /**
@@ -522,6 +526,174 @@ export const guides = [
       'Wagering requirements decide how hard a bonus is to use: always check them.',
       'Only trust bonus details from official platform sources.',
       'Offers asking for codes, passwords or “release fees” are scams.',
+    ],
+  },
+  {
+    slug: 'how-to-download-safely',
+    title: 'How to Download a Gaming App Safely',
+    icon: Download,
+    topic: 'Account',
+    readTime: '5 min read',
+    excerpt: 'Step by step: how to find the official app, check it is genuine and avoid fake APK downloads.',
+    intro:
+      'Fake gaming apps are one of the most common ways people lose accounts and money. Follow these steps before you download any gaming app, including any app that uses the Y999 name. We do not list platform-specific steps, buttons or payment methods because we only publish information we can verify. Always follow the instructions shown on the official platform.',
+    sections: [
+      {
+        heading: 'Step 1: Start from the official source',
+        body: 'Only download from the platform’s official website or from an official app store such as Google Play or the Apple App Store. Type the website address yourself or use a saved bookmark. Never download from links shared in chat groups, comments, pop-up ads or messages from strangers.',
+      },
+      {
+        heading: 'Step 2: Check the website address',
+        body: 'Look carefully at the address bar before you tap any download button. Fake sites often copy the design of real ones and use addresses with an extra letter, a dash or a different ending. Make sure the address starts with https and shows a padlock.',
+      },
+      {
+        heading: 'Step 3: Check the app details',
+        body: 'In an app store, check the developer name, the number of downloads, recent reviews and the date of the last update. An app with very few downloads, copied screenshots or reviews that all sound the same is a warning sign.',
+      },
+      {
+        heading: 'Step 4: Be careful with APK files',
+        body: 'Some platforms offer an Android app file (APK) directly from their website. Only install an APK from the verified official website. Android will ask you to allow “install unknown apps” for your browser. Turn this setting back off as soon as the installation is finished.',
+      },
+      {
+        heading: 'Step 5: Review the permissions',
+        body: 'A gaming app does not need access to your contacts, SMS messages or call logs. If an app asks for permissions that have nothing to do with gaming, do not allow them. Uninstall the app if it insists.',
+      },
+      {
+        heading: 'Step 6: Keep it updated',
+        body: 'Install updates only through the same official source you used to download the app. An “update” message that arrives by chat or pop-up and asks you to download a new file is a common trick.',
+      },
+    ],
+    takeaways: [
+      'Download only from the official website or an official app store.',
+      'Check the address, the developer name and the reviews first.',
+      'Turn “install unknown apps” off again after installing an APK.',
+      'Refuse permissions a game does not need, like contacts or SMS.',
+    ],
+  },
+  {
+    slug: 'how-to-register-an-account',
+    title: 'How to Register an Account Safely',
+    icon: UserPlus,
+    topic: 'Account',
+    readTime: '5 min read',
+    excerpt: 'The usual steps to create a gaming account, plus how to protect your details from the very first day.',
+    intro:
+      'Most online gaming platforms follow a similar sign-up process. This guide walks through the usual steps and the safety checks that matter most. We do not list platform-specific steps, buttons or payment methods because we only publish information we can verify. Always follow the instructions shown on the official platform.',
+    sections: [
+      {
+        heading: 'Step 1: Check you are allowed to play',
+        body: 'Real-money gaming is for adults only, usually 18 or over, and is not legal everywhere. Check the platform’s age rules and the laws where you live before you create any account.',
+      },
+      {
+        heading: 'Step 2: Open the official sign-up page',
+        body: 'Go to the official website or app and look for a button such as “Register” or “Sign up”. Do not register through links sent by “agents”, chat groups or social media pages that are not the verified official account.',
+      },
+      {
+        heading: 'Step 3: Enter accurate details',
+        body: 'Platforms usually ask for a phone number or email address, and sometimes your name and date of birth. Use your real details: many platforms check them later before allowing withdrawals, and false details can lock you out of your own account.',
+      },
+      {
+        heading: 'Step 4: Create a strong password',
+        body: 'Choose a long password of at least 12 characters that you do not use anywhere else. A password manager can create and remember it for you. Never use your phone number, birthday or name as a password.',
+      },
+      {
+        heading: 'Step 5: Verify your phone or email',
+        body: 'You will often receive a one-time code by SMS or email. Type it only into the official sign-up page. Nobody else, including anyone claiming to be support staff, ever needs this code.',
+      },
+      {
+        heading: 'Step 6: Set your limits straight away',
+        body: 'Before your first game, look in the account settings for responsible gaming tools such as deposit limits, session reminders or time-outs, and turn them on. It is much easier to set limits before you start playing.',
+      },
+    ],
+    takeaways: [
+      'Check the age rules and local laws before registering.',
+      'Sign up only on the official website or app.',
+      'Use real details and a strong, unique password.',
+      'Never share your verification code, and set limits on day one.',
+    ],
+  },
+  {
+    slug: 'how-to-login-securely',
+    title: 'How to Log In Securely',
+    icon: LogIn,
+    topic: 'Account',
+    readTime: '4 min read',
+    excerpt: 'Safe login habits, what to do if you forget your password, and how to spot fake login pages.',
+    intro:
+      'Logging in takes seconds, but it is also the moment scammers try hardest to steal accounts. These habits keep your login safe on any gaming platform. We do not list platform-specific steps, buttons or payment methods because we only publish information we can verify. Always follow the instructions shown on the official platform.',
+    sections: [
+      {
+        heading: 'Step 1: Use the official login page',
+        body: 'Open the official app or type the official website address yourself. Do not log in through links in messages, even if they look urgent or say your account will be blocked.',
+      },
+      {
+        heading: 'Step 2: Check before you type',
+        body: 'Look at the address bar before entering your password. If the address looks even slightly different from the one you normally use, close the page.',
+      },
+      {
+        heading: 'Step 3: Turn on two-step verification',
+        body: 'If the platform offers two-step verification, switch it on. Then, even if someone learns your password, they still cannot log in without the code sent to your phone.',
+      },
+      {
+        heading: 'If you forget your password',
+        body: 'Use the “Forgot password” option on the official login page. Never pay anyone who offers to “recover” or “unlock” your account for a fee: genuine password resets are free.',
+      },
+      {
+        heading: 'On shared or public devices',
+        body: 'Avoid logging in on shared computers. If you must, do not let the browser save your password, and always log out when you finish.',
+      },
+      {
+        heading: 'If you notice strange activity',
+        body: 'If you see logins, deposits or changes you did not make, change your password immediately, log out of all devices if that option exists, and contact the platform’s official support.',
+      },
+    ],
+    takeaways: [
+      'Log in only through the official app or a typed address.',
+      'Turn on two-step verification.',
+      'Password resets are free: never pay to “unlock” an account.',
+      'Act quickly if you see activity you do not recognise.',
+    ],
+  },
+  {
+    slug: 'how-to-deposit-safely',
+    title: 'How to Deposit Safely',
+    icon: Wallet,
+    topic: 'Account',
+    readTime: '6 min read',
+    excerpt: 'How deposits usually work on gaming platforms, the checks to make first, and the payment scams to avoid.',
+    intro:
+      'Adding money to a gaming account is where mistakes and scams cost the most. This guide explains how deposits usually work and how to protect yourself. Payment methods, minimum amounts and fees differ between platforms and can change. We do not list platform-specific steps, buttons or payment methods because we only publish information we can verify. Always follow the instructions shown on the official platform.',
+    sections: [
+      {
+        heading: 'Step 1: Decide your limit first',
+        body: 'Before you deposit anything, decide how much you can afford to lose without it affecting bills, food, savings or family. Only deposit money meant for entertainment, and never borrow money to play.',
+      },
+      {
+        heading: 'Step 2: Use the official deposit page only',
+        body: 'Deposits should be made only from the deposit or cashier section inside your account on the official website or app. Never send money to a personal bank account, mobile wallet number or “agent” who contacts you on WhatsApp, Telegram or social media.',
+      },
+      {
+        heading: 'Step 3: Read the payment details',
+        body: 'Check the payment method, the minimum and maximum amounts, any fees and how long the deposit takes to appear. If anything is unclear, contact official support before you pay.',
+      },
+      {
+        heading: 'Step 4: Keep a record',
+        body: 'Save the transaction ID, screenshot or receipt for every deposit. If a deposit does not appear in your account, you will need this record when you contact official support.',
+      },
+      {
+        heading: 'Step 5: Set a deposit limit',
+        body: 'Many platforms let you set a daily, weekly or monthly deposit limit in your account settings. Turn it on after your first deposit so your plan stays in place even on a bad day.',
+      },
+      {
+        heading: 'Warning signs of a payment scam',
+        body: 'Be very careful if someone asks you to pay a “fee”, “tax” or “unlock payment” before you can withdraw, offers a bonus in exchange for sending money to them directly, or rushes you to pay quickly. These are classic fraud patterns. Stop, do not pay, and contact the platform through its official website.',
+      },
+    ],
+    takeaways: [
+      'Decide your budget before every deposit, and never borrow to play.',
+      'Deposit only through the official cashier inside your account.',
+      'Never send money to “agents” or personal accounts.',
+      'Keep receipts and turn on a deposit limit.',
     ],
   },
 ];
