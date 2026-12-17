@@ -1824,8 +1824,8 @@
 
 .share-fab__toast {
   position: fixed;
-  right: 22px;
-  bottom: 96px;
+  right: 96px;
+  bottom: 36px;
   z-index: 60;
   padding: 8px 14px;
   border: 1px solid var(--green-border);
@@ -1854,8 +1854,15 @@
   }
 
   .share-fab__toast {
-    right: 16px;
-    bottom: 80px;
+    right: 80px;
+    bottom: 28px;
+  }
+
+  .scroll-fab {
+    right: 21px;
+    bottom: 84px;
+    width: 44px;
+    height: 44px;
   }
 }
 
@@ -2178,4 +2185,43 @@
   .author-card {
     --ac-speed: 0.01s;
   }
+}
+
+/* ---------- Floating back-to-top button (sits above the share button) ---------- */
+.scroll-fab {
+  position: fixed;
+  right: 29px;
+  bottom: 98px;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1.5px solid #39ff14;
+  border-radius: 50%;
+  background: var(--card);
+  color: var(--green);
+  cursor: pointer;
+  box-shadow: 0 0 18px -6px rgba(57, 255, 20, 0.7);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px) scale(0.9);
+  transition: opacity 0.25s, transform 0.25s var(--ease), visibility 0s linear 0.25s, background-color 0.2s;
+}
+
+.scroll-fab[data-show='true'] {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity 0.25s, transform 0.25s var(--ease), visibility 0s, background-color 0.2s;
+}
+
+.scroll-fab:hover {
+  background: var(--green-soft);
+  transform: translateY(-3px);
+}
+
+.scroll-fab:focus-visible {
+  outline: 3px solid var(--white);
+  outline-offset: 3px;
 }
