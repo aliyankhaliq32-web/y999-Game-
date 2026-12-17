@@ -1,0 +1,824 @@
+/* ==========================================================================
+   Sections, page layouts & page-specific components
+   ========================================================================== */
+
+/* ---------- Sections ---------- */
+.section {
+  padding-block: 80px;
+}
+
+.section--alt {
+  background: #070c09;
+  border-block: 1px solid var(--border);
+}
+
+.section--tight {
+  padding-block: 40px 80px;
+}
+
+.section--top-tight {
+  padding-top: 24px;
+}
+
+.section__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 36px;
+}
+
+.section__head--center {
+  justify-content: center;
+  text-align: center;
+}
+
+.section__title {
+  font-size: clamp(1.6rem, 3vw, 2.25rem);
+  margin-bottom: 10px;
+}
+
+.section__subtitle {
+  color: var(--text-2);
+  max-width: 560px;
+}
+
+.section__head--center .section__subtitle {
+  margin-inline: auto;
+}
+
+/* ---------- Grids ---------- */
+.grid {
+  display: grid;
+  gap: 24px;
+}
+
+.grid--3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.grid--4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.grid--5 {
+  grid-template-columns: repeat(5, 1fr);
+  gap: 20px;
+}
+
+.grid--games {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative;
+  padding-block: 64px 72px;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -200px;
+  right: -120px;
+  width: 620px;
+  height: 620px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(57, 255, 20, 0.1), transparent 65%);
+  pointer-events: none;
+}
+
+.hero__inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  align-items: center;
+  gap: 48px;
+}
+
+.hero__title {
+  font-size: clamp(2.3rem, 5.2vw, 4rem);
+  font-weight: 900;
+  letter-spacing: -0.035em;
+}
+
+.hero__subtitle {
+  margin-top: 14px;
+  font-size: clamp(1.2rem, 2vw, 1.5rem);
+  font-weight: 700;
+  color: var(--white);
+}
+
+.hero__text {
+  max-width: 500px;
+  margin-top: 14px;
+  color: var(--text-2);
+  font-size: 1.075rem;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 32px;
+}
+
+.hero__stats {
+  display: flex;
+  gap: 32px;
+  margin-top: 40px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+  color: var(--text-2);
+  font-size: 0.9rem;
+}
+
+.hero__stats strong {
+  display: block;
+  color: var(--green);
+  font-size: 1.5rem;
+  font-weight: 900;
+  line-height: 1.2;
+}
+
+.hero__art {
+  display: flex;
+  justify-content: center;
+}
+
+.hero__svg {
+  width: 100%;
+  max-width: 520px;
+  height: auto;
+}
+
+/* ---------- Page hero (inner pages) ---------- */
+.page-hero {
+  padding-block: 64px 40px;
+}
+
+.page-hero__inner {
+  display: grid;
+  gap: 40px;
+  align-items: center;
+}
+
+.page-hero--art .page-hero__inner {
+  grid-template-columns: 1.1fr 1fr;
+}
+
+.page-hero__title {
+  font-size: clamp(2rem, 4.5vw, 3.25rem);
+  font-weight: 900;
+}
+
+.page-hero__subtitle {
+  max-width: 620px;
+  margin-top: 14px;
+  color: var(--text-2);
+  font-size: 1.1rem;
+}
+
+.page-hero__art {
+  display: flex;
+  justify-content: center;
+}
+
+.page-hero__svg {
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+}
+
+.page-hero__svg--sm {
+  max-width: 320px;
+}
+
+/* ---------- Category / game / guide cards ---------- */
+.category-card,
+.game-card,
+.guide-card {
+  display: flex;
+  flex-direction: column;
+  padding: 14px;
+}
+
+.category-card:hover,
+.game-card:hover,
+.guide-card:hover,
+.feature-card:hover,
+.safety-item:hover,
+.info-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(57, 255, 20, 0.55);
+  box-shadow: var(--green-glow);
+}
+
+.category-card:hover .thumb__icon,
+.game-card:hover .thumb__icon,
+.guide-card:hover .thumb__icon {
+  transform: scale(1.12) rotate(-6deg);
+}
+
+.category-card:hover .thumb__ring,
+.game-card:hover .thumb__ring,
+.guide-card:hover .thumb__ring {
+  transform: rotate(90deg) scale(1.08);
+}
+
+.category-card .thumb {
+  aspect-ratio: 1 / 0.85;
+}
+
+.category-card__body,
+.game-card__body,
+.guide-card__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 16px 6px 6px;
+}
+
+.category-card__body .card__text,
+.game-card__body .card__text,
+.guide-card__body .card__text {
+  flex: 1;
+  margin-bottom: 16px;
+}
+
+.category-card .btn {
+  align-self: flex-start;
+}
+
+.category-card .card__text {
+  font-size: 0.88rem;
+}
+
+.game-card__media {
+  position: relative;
+}
+
+.game-card__media .badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+}
+
+.game-card__cat {
+  margin-bottom: 4px;
+  color: var(--green);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.guide-card__meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 8px;
+  color: var(--text-2);
+  font-size: 0.82rem;
+}
+
+/* ---------- Feature cards ---------- */
+.feature-card {
+  padding: 28px 24px;
+}
+
+.feature-card .icon-tile {
+  margin-bottom: 20px;
+}
+
+/* ---------- Responsible gaming banner ---------- */
+.rg-banner {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 32px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--green-dark);
+}
+
+.rg-banner__icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 72px;
+  height: 72px;
+  border-radius: 20px;
+  background: var(--bg);
+  border: 1px solid var(--green);
+  color: var(--green);
+}
+
+.rg-banner__text {
+  flex: 1;
+}
+
+.rg-banner__text h2 {
+  font-size: 1.4rem;
+  margin-bottom: 6px;
+}
+
+.rg-banner__text p {
+  color: var(--text-2);
+}
+
+.rg-banner--help {
+  margin-top: 40px;
+}
+
+/* ---------- Games page ---------- */
+.toolbar {
+  display: grid;
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+.search-field {
+  position: relative;
+  max-width: 520px;
+}
+
+.search-field__icon {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-2);
+  pointer-events: none;
+}
+
+.search-field input {
+  width: 100%;
+  padding: 14px 44px 14px 46px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--card);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.search-field input:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px var(--green-soft);
+}
+
+.search-field input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.search-field__clear {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--green-dark);
+  color: var(--text-2);
+}
+
+.search-field__clear:hover {
+  color: var(--green);
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 16px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--text-2);
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: border-color 0.2s, color 0.2s, background-color 0.2s;
+}
+
+.chip:hover {
+  border-color: var(--green);
+  color: var(--green);
+}
+
+.chip.is-active {
+  background: var(--green);
+  border-color: var(--green);
+  color: var(--bg);
+}
+
+.notice--inline {
+  margin-bottom: 14px;
+}
+
+.results-count {
+  margin-bottom: 20px;
+  color: var(--text-2);
+  font-size: 0.9rem;
+}
+
+.empty-state {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 56px 20px;
+  text-align: center;
+  color: var(--text-2);
+}
+
+.empty-state svg {
+  color: var(--green);
+}
+
+.empty-state h1,
+.empty-state h3 {
+  color: var(--white);
+}
+
+.empty-state .hero__actions {
+  justify-content: center;
+  margin-top: 12px;
+}
+
+.not-found .empty-state h1 {
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+}
+
+.game-details {
+  display: grid;
+  gap: 16px;
+  color: var(--text-2);
+}
+
+.game-details .notice {
+  margin-bottom: 0;
+}
+
+.details-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 0;
+}
+
+.details-list div {
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.details-list dt {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.details-list dd {
+  margin: 4px 0 0;
+  color: var(--white);
+  font-weight: 700;
+}
+
+/* ---------- Guide article ---------- */
+.article .back-link {
+  margin-bottom: 28px;
+}
+
+.article__header {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 28px;
+  align-items: center;
+  margin-bottom: 36px;
+  padding-bottom: 32px;
+  border-bottom: 1px solid var(--border);
+}
+
+.article__title {
+  font-size: clamp(1.9rem, 4vw, 2.75rem);
+  font-weight: 900;
+  margin-bottom: 12px;
+}
+
+.article__lead {
+  color: var(--text-2);
+  font-size: 1.1rem;
+}
+
+.article__section + .article__section {
+  margin-top: 28px;
+}
+
+.article__section h2 {
+  font-size: 1.35rem;
+  margin-bottom: 10px;
+}
+
+.article__section p {
+  color: var(--text-2);
+  font-size: 1.05rem;
+}
+
+/* ---------- Safety ---------- */
+.safety-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.safety-item {
+  display: flex;
+  gap: 20px;
+  padding: 28px;
+}
+
+.safety-item:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+.safety-item__num {
+  display: block;
+  color: var(--green);
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  margin-bottom: 4px;
+}
+
+.safety-item__title {
+  font-size: 1.2rem;
+  margin-bottom: 8px;
+}
+
+/* ---------- FAQ ---------- */
+.accordion {
+  display: grid;
+  gap: 12px;
+}
+
+.accordion__item {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+  transition: border-color 0.25s;
+}
+
+.accordion__item.is-open,
+.accordion__item:hover {
+  border-color: rgba(57, 255, 20, 0.55);
+}
+
+.accordion__heading {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.accordion__trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  padding: 20px 22px;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  font-weight: 700;
+}
+
+.accordion__item.is-open .accordion__trigger {
+  color: var(--green);
+}
+
+.accordion__chevron {
+  flex-shrink: 0;
+  color: var(--green);
+  transition: transform 0.25s var(--ease);
+}
+
+.accordion__item.is-open .accordion__chevron {
+  transform: rotate(180deg);
+}
+
+.accordion__panel {
+  padding: 0 22px 22px;
+  color: var(--text-2);
+  animation: fade-in 0.25s ease;
+}
+
+.faq-cta {
+  margin-top: 40px;
+  padding: 32px;
+  text-align: center;
+}
+
+.faq-cta .card__text {
+  margin-bottom: 20px;
+}
+
+/* ---------- About ---------- */
+.about-intro {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.about-intro .lead {
+  margin-bottom: 16px;
+}
+
+.check-list {
+  display: grid;
+  gap: 14px;
+  padding: 28px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+}
+
+.check-list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 600;
+}
+
+.check-list svg {
+  color: var(--green);
+  flex-shrink: 0;
+}
+
+.tag-list {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.tag-list li {
+  display: flex;
+  gap: 12px;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+  transition: border-color 0.2s;
+}
+
+.tag-list li:hover {
+  border-color: var(--green);
+}
+
+.tag-list svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--green);
+}
+
+.tag-list h3 {
+  font-size: 1rem;
+  margin-bottom: 4px;
+}
+
+.tag-list p {
+  color: var(--text-2);
+  font-size: 0.85rem;
+}
+
+/* ---------- Contact ---------- */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.contact-form-card {
+  padding: 32px;
+}
+
+.contact-form-card:hover {
+  transform: none;
+}
+
+.form {
+  display: grid;
+  gap: 18px;
+}
+
+.form .card__title {
+  font-size: 1.35rem;
+}
+
+.form__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.field {
+  display: grid;
+  gap: 8px;
+}
+
+.field label {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.field label span {
+  color: var(--green);
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  padding: 13px 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+  outline: none;
+  resize: vertical;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: #66736a;
+}
+
+.field input:focus,
+.field textarea:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px var(--green-soft);
+}
+
+.field--error input,
+.field--error textarea {
+  border-color: #ff5c5c;
+}
+
+.field__error {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #ff7b7b;
+  font-size: 0.85rem;
+}
+
+.form__hint {
+  color: var(--text-2);
+  font-size: 0.85rem;
+}
+
+.form__submit {
+  justify-self: start;
+}
+
+.success {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 24px 0;
+  text-align: center;
+  color: var(--text-2);
+}
+
+.success > svg {
+  color: var(--green);
+}
+
+.success h2 {
+  color: var(--white);
+}
+
+.contact-aside {
+  display: grid;
+  gap: 16px;
+}
+
+.info-card {
+  display: flex;
+  gap: 16px;
+  padding: 22px;
+}
+
+.info-card .card__title {
+  font-size: 1rem;
+  margin-bottom: 4px;
+}

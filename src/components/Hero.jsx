@@ -1,0 +1,47 @@
+import { ArrowRight, Sparkles } from 'lucide-react';
+import Button from './Button';
+import { HeroArt } from './Illustrations';
+
+export default function Hero() {
+  return (
+    <section className="hero" aria-labelledby="hero-title">
+      <div className="container hero__inner">
+        <div className="hero__content">
+          <span className="eyebrow">
+            <Sparkles size={14} aria-hidden="true" /> Y999 Online Game Guide
+          </span>
+          <h1 id="hero-title" className="hero__title">
+            Welcome to <span className="text-green">Y999 Game</span>
+          </h1>
+          <p className="hero__subtitle">Play, Explore, Enjoy.</p>
+          <p className="hero__text">
+            Discover gaming categories and explore online entertainment through a simple and user-friendly
+            experience.
+          </p>
+          <div className="hero__actions">
+            <Button to="/games" size="lg">
+              Explore Games <ArrowRight size={18} aria-hidden="true" />
+            </Button>
+            <Button to="/about" variant="outline" size="lg">
+              Learn More
+            </Button>
+          </div>
+          <ul className="hero__stats" aria-label="Highlights">
+            <li>
+              <strong>8</strong> Game categories
+            </li>
+            <li>
+              <strong>6</strong> Helpful guides
+            </li>
+            <li>
+              <strong>100%</strong> Mobile-friendly
+            </li>
+          </ul>
+        </div>
+        <div className="hero__art">
+          <HeroArt className="hero__svg" />
+        </div>
+      </div>
+    </section>
+  );
+}

@@ -1,0 +1,168 @@
+import { useCallback, useMemo, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
+import { Search, X, Info, SearchX } from 'lucide-react';
+import PageHeader from '../components/PageHeader';
+import GameCard from '../components/GameCard';
+import Button from '../components/Button';
+import Modal from '../components/Modal';
+import { Thumb } from '../components/Illustrations';
+import usePageMeta from '../hooks/usePageMeta';
+import { categories, games, getCategory } from '../data/games';
+
+export default function Games() {
+  usePageMeta({
+    title: 'All Games – Y999 Game Categories | Slot, Mini, Card & More',
+    description:
+      'Browse all Y999 Game categories: hot games, Y999 slot games, Y999 mini games, card, fishing, arcade, adventure and puzzle games. Search and filter instantly.',
+    path: '/games',
+  });
+
+  const [params, setParams] = useSearchParams();
+  const query = params.get('q') ?? '';
+  const activeCat = categories.some((c) => c.id === params.get('category')) ? params.get('category') : 'all';
+  const [selected, setSelected] = useState(null);
+  const closeDetails = useCallback(() => setSelected(null), []);
+
+  const updateParams = (next) => {
+    const merged = { q: query, category: activeCat, ...next };
+    const clean = {};
+    if (merged.q) clean.q = merged.q;
+    if (merged.category && merged.category !== 'all') clean.category = merged.category;
+    setParams(clean, { replace: true });
+  };
+
+  const results = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return games.filter((g) => {
+      const inCat = activeCat === 'all' || g.category === activeCat;
+      if (!inCat) return false;
+      if (!q) return true;
+      const catName = getCategory(g.category).name.toLowerCase();
+      return g.title.toLowerCase().includes(q) || catName.includes(q) || g.description.toLowerCase().includes(q);
+    });
+  }, [query, activeCat]);
+
+  const selectedCat = selected ? getCategory(selected.category) : null;
+
+  return (
+    <>
+      <PageHeader
+        eyebrow="Y999 Gaming"
+        title="All Games"
+        subtitle="Discover Different Gaming Categories at Y999."
+      />
+
+      <section className="section section--top-tight" aria-labelledby="games-list-title">
+        <div className="container">
+          <h2 id="games-list-title" className="sr-only">
+            Game list
+          </h2>
+
+          <div className="toolbar">
+            <div className="search-field">
+              <Search size={18} aria-hidden="true" className="search-field__icon" />
+              <label htmlFor="game-search" className="sr-only">
+                Search games
+              </label>
+              <input
+                id="game-search"
+                type="search"
+                placeholder="Search by game or category…"
+                value={query}
+                onChange={(e) => updateParams({ q: e.target.value })}
+              />
+              {query && (
+                <button
+                  type="button"
+                  className="search-field__clear"
+                  onClick={() => updateParams({ q: '' })}
+                  aria-label="Clear search"
+                >
+                  <X size={16} />
+                </button>
+              )}
+            </div>
+
+            <div className="filters" role="group" aria-label="Filter by category">
+              <button
+                type="button"
+                className={`chip ${activeCat === 'all' ? 'is-active' : ''}`}
+                aria-pressed={activeCat === 'all'}
+                onClick={() => updateParams({ category: 'all' })}
+              >
+                All
+              </button>
+              {categories.map((c) => (
+                <button
+                  key={c.id}
+                  type="button"
+                  className={`chip ${activeCat === c.id ? 'is-active' : ''}`}
+                  aria-pressed={activeCat === c.id}
+                  onClick={() => updateParams({ category: c.id })}
+                >
+                  <c.icon size={15} aria-hidden="true" /> {c.name}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="notice notice--inline">
+            <Info size={18} aria-hidden="true" />
+            <p>
+              All titles below are <strong>demo entries</strong> used to show the layout. They are not a list of
+              officially available Y999 games.
+            </p>
+          </div>
+
+          <p className="results-count" aria-live="polite">
+            Showing {results.length} of {games.length} demo entries
+          </p>
+
+          {results.length > 0 ? (
+            <div className="grid grid--games">
+              {results.map((g, i) => (
+                <GameCard key={g.id} game={g} index={i} onDetails={setSelected} />
+              ))}
+            </div>
+          ) : (
+            <div className="empty-state">
+              <SearchX size={40} aria-hidden="true" />
+              <h3>No games found</h3>
+              <p>Try a different search term or choose another category.</p>
+              <Button variant="outline" onClick={() => setParams({}, { replace: true })}>
+                Reset filters
+              </Button>
+            </div>
+          )}
+        </div>
+      </section>
+
+      <Modal open={Boolean(selected)} title={selected ? `${selected.title} (Demo)` : ''} onClose={closeDetails}>
+        {selected && (
+          <div className="game-details">
+            <Thumb icon={selectedCat.icon} label={`${selected.title} thumbnail`} />
+            <dl className="details-list">
+              <div>
+                <dt>Category</dt>
+                <dd>{selectedCat.name}</dd>
+              </div>
+              <div>
+                <dt>Status</dt>
+                <dd>Demo entry – not playable</dd>
+              </div>
+            </dl>
+            <p>{selected.description}</p>
+            <p className="muted">{selectedCat.description}</p>
+            <div className="notice">
+              <Info size={18} aria-hidden="true" />
+              <p>This is placeholder content for demonstration. No real game is launched from this website.</p>
+            </div>
+            <Button block onClick={closeDetails}>
+              Close
+            </Button>
+          </div>
+        )}
+      </Modal>
+    </>
+  );
+}

@@ -1,0 +1,319 @@
+/* ==========================================================================
+   Responsive breakpoints
+   Desktop ≥1100 · Laptop/tablet 1099–769 · Tablet ≤768 · Mobile ≤480
+   ========================================================================== */
+
+/* ----- Below wide desktop: collapse nav into hamburger ----- */
+@media (max-width: 1099px) {
+  .nav,
+  .header__auth {
+    display: none;
+  }
+
+  .header__inner {
+    justify-content: space-between;
+  }
+
+  .header__burger {
+    display: inline-grid;
+  }
+
+  .mobile-menu {
+    display: block;
+    border-top: 1px solid var(--border);
+    background: var(--bg);
+    animation: fade-in 0.2s ease;
+  }
+
+  .mobile-menu[hidden] {
+    display: none;
+  }
+
+  .grid--5 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .grid--4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .tag-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer__grid {
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 28px;
+  }
+}
+
+/* ----- Tablet ----- */
+@media (max-width: 900px) {
+  .section {
+    padding-block: 60px;
+  }
+
+  .hero__inner,
+  .page-hero--art .page-hero__inner {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .hero__text,
+  .page-hero__subtitle {
+    margin-inline: auto;
+  }
+
+  .hero__actions,
+  .hero__stats {
+    justify-content: center;
+  }
+
+  .hero__svg {
+    max-width: 420px;
+  }
+
+  .page-hero__svg {
+    max-width: 320px;
+  }
+
+  .page-hero__svg--sm {
+    max-width: 240px;
+  }
+
+  .grid--3,
+  .grid--games {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .about-intro,
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-aside {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .info-card {
+    flex-direction: column;
+  }
+
+  .footer__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .footer__brand {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ----- Small tablet / large phone ----- */
+@media (max-width: 768px) {
+  :root {
+    --header-h: 64px;
+  }
+
+  .container {
+    padding-inline: 18px;
+  }
+
+  .section__head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .section__head--center {
+    align-items: center;
+  }
+
+  .grid {
+    gap: 16px;
+  }
+
+  .grid--5 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .safety-list {
+    grid-template-columns: 1fr;
+  }
+
+  .rg-banner {
+    flex-direction: column;
+    text-align: center;
+    padding: 28px 20px;
+  }
+
+  .rg-banner .btn {
+    width: 100%;
+  }
+
+  .contact-aside {
+    grid-template-columns: 1fr;
+  }
+
+  .info-card {
+    flex-direction: row;
+  }
+
+  .article__header {
+    grid-template-columns: 1fr;
+  }
+
+  .article__header .thumb {
+    max-width: 260px;
+  }
+
+  .filters {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin-inline: -18px;
+    padding: 2px 18px 8px;
+    scrollbar-width: none;
+  }
+
+  .filters::-webkit-scrollbar {
+    display: none;
+  }
+
+  .chip {
+    flex-shrink: 0;
+  }
+
+  .search-field {
+    max-width: none;
+  }
+
+  .footer__bottom {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+/* ----- Mobile ----- */
+@media (max-width: 600px) {
+  .grid--3,
+  .grid--4 {
+    grid-template-columns: 1fr;
+  }
+
+  .tag-list {
+    grid-template-columns: 1fr;
+  }
+
+  .form__row {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-form-card {
+    padding: 22px 18px;
+  }
+
+  .form__submit {
+    justify-self: stretch;
+  }
+
+  .hero {
+    padding-block: 40px 48px;
+  }
+
+  .page-hero {
+    padding-block: 40px 24px;
+  }
+
+  .hero__actions {
+    flex-direction: column;
+  }
+
+  .hero__actions .btn {
+    width: 100%;
+  }
+
+  .hero__stats {
+    gap: 18px;
+    justify-content: space-between;
+    text-align: center;
+  }
+
+  .safety-item {
+    flex-direction: column;
+    gap: 14px;
+    padding: 22px;
+  }
+
+  .footer__grid {
+    grid-template-columns: 1fr 1fr;
+    padding-block: 40px 28px;
+  }
+
+  .accordion__trigger {
+    padding: 18px;
+  }
+
+  .accordion__panel {
+    padding: 0 18px 18px;
+  }
+}
+
+/* ----- Small phones: compact 2-column game cards ----- */
+@media (max-width: 480px) {
+  .grid--games,
+  .grid--5 {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .game-card,
+  .category-card {
+    padding: 10px;
+    border-radius: var(--radius);
+  }
+
+  .game-card__body,
+  .category-card__body {
+    padding: 12px 2px 2px;
+  }
+
+  .game-card .card__title,
+  .category-card .card__title {
+    font-size: 0.98rem;
+  }
+
+  .game-card .card__text,
+  .category-card .card__text {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    font-size: 0.8rem;
+  }
+
+  .game-card .badge {
+    top: 6px;
+    right: 6px;
+    font-size: 0.62rem;
+    padding: 3px 7px;
+  }
+
+  .game-card .btn {
+    padding: 9px 8px;
+    font-size: 0.8rem;
+  }
+
+  .logo__text {
+    font-size: 1.3rem;
+  }
+
+  .details-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ----- Very narrow devices ----- */
+@media (max-width: 340px) {
+  .grid--games,
+  .grid--5 {
+    grid-template-columns: 1fr;
+  }
+}

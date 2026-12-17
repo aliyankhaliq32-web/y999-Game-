@@ -1,0 +1,22 @@
+import { Link } from 'react-router-dom';
+import { ArrowRight, Clock } from 'lucide-react';
+import { Thumb } from './Illustrations';
+
+export default function GuideCard({ guide, index = 0, headingLevel = 3 }) {
+  const Heading = `h${headingLevel}`;
+  return (
+    <article className="card guide-card">
+      <Thumb icon={guide.icon} label={`${guide.title} illustration`} variant={index} />
+      <div className="guide-card__body">
+        <span className="guide-card__meta">
+          <Clock size={14} aria-hidden="true" /> {guide.readTime}
+        </span>
+        <Heading className="card__title">{guide.title}</Heading>
+        <p className="card__text">{guide.excerpt}</p>
+        <Link to={`/guide/${guide.slug}`} className="text-link" aria-label={`Read more: ${guide.title}`}>
+          Read More <ArrowRight size={16} aria-hidden="true" />
+        </Link>
+      </div>
+    </article>
+  );
+}
