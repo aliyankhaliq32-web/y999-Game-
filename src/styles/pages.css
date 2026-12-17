@@ -1898,3 +1898,54 @@
   height: 42px;
   border-radius: 12px;
 }
+
+/* ---------- Download CTA (end of homepage) ---------- */
+.download-cta {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  padding: 36px;
+  border: 1px solid var(--green);
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(circle at 100% 50%, rgba(57, 255, 20, 0.18), transparent 55%),
+    var(--green-dark);
+  box-shadow: 0 0 40px -18px var(--green);
+}
+
+.download-cta__icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 76px;
+  height: 76px;
+  border-radius: 22px;
+  background: var(--green);
+  color: #050907;
+  box-shadow: 0 0 24px -4px var(--green);
+}
+
+.download-cta__text {
+  flex: 1;
+}
+
+.download-cta__text h2 {
+  margin-bottom: 6px;
+  font-size: clamp(1.4rem, 2.6vw, 1.9rem);
+}
+
+.download-cta__text p {
+  max-width: 620px;
+  color: var(--text-2);
+}
+
+.download-cta__btn {
+  flex-shrink: 0;
+  gap: 10px;
+}
+
+.download-cta-section {
+  padding-top: 0;
+}

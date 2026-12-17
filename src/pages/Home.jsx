@@ -30,9 +30,11 @@ import {
   ShieldAlert,
   Sparkles,
   CalendarDays,
+  Download,
 } from 'lucide-react';
 import Hero from '../components/Hero';
 import AuthorBox from '../components/AuthorBox';
+import DownloadLink from '../components/DownloadLink';
 import CategoryCard from '../components/CategoryCard';
 import GuideCard from '../components/GuideCard';
 import Button from '../components/Button';
@@ -789,6 +791,27 @@ export default function Home() {
       </section>
 
       <AuthorBox />
+
+      <section className="section section--tight download-cta-section" aria-labelledby="dl-title">
+        <div className="container">
+          <div className="download-cta">
+            <span className="download-cta__icon" aria-hidden="true">
+              <Download size={34} />
+            </span>
+            <div className="download-cta__text">
+              <h2 id="dl-title">Download the Y999 App</h2>
+              <p>
+                Get the app on your phone and play anytime. Always download from the official source, and our
+                step-by-step guide shows you how to check it before you install.
+              </p>
+            </div>
+            <DownloadLink className="btn btn--primary btn--lg download-cta__btn" label="Download the Y999 app">
+              <Download size={20} aria-hidden="true" />
+              Download Now
+            </DownloadLink>
+          </div>
+        </div>
+      </section>
     </>
   );
 }

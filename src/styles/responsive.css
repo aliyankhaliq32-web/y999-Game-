@@ -243,6 +243,16 @@
     width: 100%;
   }
 
+  .download-cta {
+    flex-direction: column;
+    text-align: center;
+    padding: 28px 20px;
+  }
+
+  .download-cta__btn {
+    width: 100%;
+  }
+
   .contact-aside {
     grid-template-columns: 1fr;
   }

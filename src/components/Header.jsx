@@ -4,7 +4,8 @@ import { Search, Menu, X, LogIn, UserPlus, Info, Sun, Moon, Download } from 'luc
 import Logo from './Logo';
 import Button from './Button';
 import Modal from './Modal';
-import { NAV_LINKS, DOWNLOAD_URL } from '../data/site';
+import { NAV_LINKS } from '../data/site';
+import DownloadLink from './DownloadLink';
 import useTheme from '../hooks/useTheme';
 
 export default function Header() {
@@ -182,21 +183,5 @@ export default function Header() {
         </Button>
       </Modal>
     </header>
-  );
-}
-
-/** Internal path → router link; external URL → new tab. */
-function DownloadLink({ className, label, children }) {
-  if (DOWNLOAD_URL.startsWith('/')) {
-    return (
-      <Link to={DOWNLOAD_URL} className={className} aria-label={label} title={label}>
-        {children}
-      </Link>
-    );
-  }
-  return (
-    <a href={DOWNLOAD_URL} className={className} aria-label={label} title={label} target="_blank" rel="noopener noreferrer">
-      {children}
-    </a>
   );
 }

@@ -32,7 +32,7 @@ export const AUTHOR = {
   lastName: 'AK',
   role: 'Gaming & App Guide Writer',
   bio: 'Shah AK is a gaming content writer who creates simple, updated, and reliable guides about Y999 and other online gaming platforms. He shares app downloads, registration steps, features, and safe gaming tips for users in Pakistan.',
-  photo: '',
+  photo: 'author-shah-ak',
   socials: {
     youtube: '',
     x: '',
