@@ -19,6 +19,17 @@ import {
   Wifi,
   Lock,
   Battery,
+  Joystick,
+  Compass,
+  Puzzle,
+  Layers,
+  Tag,
+  Gauge,
+  RefreshCw,
+  ListChecks,
+  ShieldAlert,
+  Sparkles,
+  CalendarDays,
 } from 'lucide-react';
 import Hero from '../components/Hero';
 import CategoryCard from '../components/CategoryCard';
@@ -91,6 +102,105 @@ const MOBILE_POINTS = [
   { icon: Wifi, text: 'Lightweight pages load quickly even on mobile data' },
   { icon: Battery, text: 'Simple graphics are easy on your battery' },
   { icon: Lock, text: 'Use trusted networks when entering personal details' },
+];
+
+const DIFFERENT = [
+  {
+    icon: Layers,
+    title: 'One page per purpose',
+    text: 'Games, guides, safety and help each live on their own clear page. You never have to dig through pop-ups or crowded menus to find a simple answer.',
+  },
+  {
+    icon: Tag,
+    title: 'Clear labels, no surprises',
+    text: 'Example content is always marked as a demo, and we never present guesses as facts. What you read on Y999 Game is written to inform, not to pressure you.',
+  },
+  {
+    icon: Gauge,
+    title: 'Built to load fast',
+    text: 'Illustrations are drawn in lightweight code instead of heavy images, so pages open quickly even on a slow mobile connection or an older phone.',
+  },
+  {
+    icon: RefreshCw,
+    title: 'Guides that keep growing',
+    text: 'The Y999 game guide library is reviewed and expanded over time, covering new topics as players ask new questions about online gaming.',
+  },
+];
+
+const GAME_TYPES = [
+  {
+    id: 'arcade',
+    icon: Joystick,
+    title: 'Arcade games',
+    text: 'Arcade games carry the spirit of the coin-operated machines found in game halls decades ago. The goal is usually simple: survive longer, react faster or beat a high score. Because the controls are easy but the timing is demanding, arcade titles are great for players who like to improve with practice and enjoy a short burst of focused action.',
+  },
+  {
+    id: 'adventure',
+    icon: Compass,
+    title: 'Adventure games',
+    text: 'Adventure games are about the journey. You move through maps, uncover new areas and complete quests that unlock the next chapter. Progress is often saved between visits, so these games reward patience rather than speed. They suit relaxed evenings when you want a story to follow rather than a quick round.',
+  },
+  {
+    id: 'puzzle',
+    icon: Puzzle,
+    title: 'Puzzle games',
+    text: 'Puzzle games test logic, memory and pattern spotting. Typical challenges include sliding tiles, fitting shapes, matching colours or solving number grids. There is rarely any time pressure, which makes puzzles one of the calmest categories on any online gaming platform and a good choice for beginners of every age group.',
+  },
+];
+
+const GLOSSARY = [
+  { term: 'RTP', def: 'Return to Player: a long-term theoretical percentage that describes how a game is designed over millions of plays, never a single session.' },
+  { term: 'Volatility', def: 'How results are spread out. Low means frequent small outcomes; high means rare but larger ones.' },
+  { term: 'Payline', def: 'A path across the reels of a slot game. Matching symbols on an active line decide the result.' },
+  { term: 'Wild', def: 'A symbol that can stand in for other symbols to help complete a line.' },
+  { term: 'Scatter', def: 'A symbol that usually counts wherever it lands and may start a special feature.' },
+  { term: 'RNG', def: 'Random Number Generator: the software that makes every digital result independent and unpredictable.' },
+];
+
+const RG_CHECKLIST = [
+  'I know exactly how long I plan to play today',
+  'The money I use is spare money, not for bills or savings',
+  'I will walk away at my limit, win or lose',
+  'I am not playing to escape stress or a bad mood',
+  'Gaming is not replacing sleep, meals or time with people',
+  'I would be comfortable telling family how much I play',
+];
+
+const SCAM_TIPS = [
+  {
+    title: '“Secret winning tricks” for sale',
+    text: 'Results in games of chance are random. Anyone selling patterns, hacks or prediction tools is selling a lie.',
+  },
+  {
+    title: 'Look-alike website addresses',
+    text: 'Scammers copy designs and use addresses with one extra letter or symbol. Check the address bar every time you log in.',
+  },
+  {
+    title: 'Agents asking for codes',
+    text: 'No genuine support team needs your one-time code or password. Anyone who asks for it wants your account.',
+  },
+  {
+    title: 'Pay first to “unlock” winnings',
+    text: 'Requests for a release fee, tax or unlock payment before you can withdraw are a well-known fraud pattern.',
+  },
+];
+
+const UPDATES = [
+  {
+    date: 'December 2026',
+    title: 'Guide library grows to 13 articles',
+    text: 'New beginner guides cover card games, fishing games, mini games, account security, scam awareness, gaming bonuses and a full glossary of gaming terms.',
+  },
+  {
+    date: 'December 2026',
+    title: 'Eight game categories, explained',
+    text: 'Every category on the Games page now includes a detailed explanation and a “good for” list, so you can quickly see which style suits you best.',
+  },
+  {
+    date: 'December 2026',
+    title: 'Smoother mobile experience',
+    text: 'Swipeable category filters, compact two-column game cards and larger tap areas make browsing Y999 Game on a phone faster and easier.',
+  },
 ];
 
 const HIGHLIGHTS = [
@@ -224,7 +334,37 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section" aria-labelledby="why-title">
+      <section className="section" aria-labelledby="types-title">
+        <div className="container">
+          <div className="section__head">
+            <div>
+              <span className="eyebrow">More categories</span>
+              <h2 id="types-title" className="section__title">
+                Popular game types explained
+              </h2>
+              <p className="section__subtitle">
+                Beyond slots and cards, Y999 Game also covers three categories that reward skill, curiosity and patience.
+              </p>
+            </div>
+          </div>
+          <div className="grid grid--3">
+            {GAME_TYPES.map(({ id, icon: Icon, title, text }) => (
+              <article key={id} className="card feature-card type-card">
+                <span className="icon-tile" aria-hidden="true">
+                  <Icon size={24} />
+                </span>
+                <h3 className="card__title">{title}</h3>
+                <p className="card__text">{text}</p>
+                <Link to={`/games?category=${id}`} className="text-link">
+                  Browse {title.toLowerCase()} <ArrowRight size={16} aria-hidden="true" />
+                </Link>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section section--alt" aria-labelledby="why-title">
         <div className="container">
           <div className="section__head section__head--center">
             <div>
@@ -237,6 +377,34 @@ export default function Home() {
           </div>
           <div className="grid grid--4">
             {FEATURES.map(({ icon: Icon, title, text }) => (
+              <article key={title} className="card feature-card">
+                <span className="icon-tile" aria-hidden="true">
+                  <Icon size={24} />
+                </span>
+                <h3 className="card__title">{title}</h3>
+                <p className="card__text">{text}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section" aria-labelledby="diff-title">
+        <div className="container">
+          <div className="section__head section__head--center">
+            <div>
+              <span className="eyebrow">Our approach</span>
+              <h2 id="diff-title" className="section__title">
+                What makes Y999 Game different
+              </h2>
+              <p className="section__subtitle">
+                Plenty of gaming sites shout for attention. We chose a quieter route: clear pages, honest labels and
+                content that respects your time.
+              </p>
+            </div>
+          </div>
+          <div className="grid grid--4">
+            {DIFFERENT.map(({ icon: Icon, title, text }) => (
               <article key={title} className="card feature-card">
                 <span className="icon-tile" aria-hidden="true">
                   <Icon size={24} />
@@ -345,6 +513,84 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="section" aria-labelledby="glossary-title">
+        <div className="container">
+          <div className="section__head">
+            <div>
+              <span className="eyebrow">Learn the language</span>
+              <h2 id="glossary-title" className="section__title">
+                Gaming glossary for beginners
+              </h2>
+              <p className="section__subtitle">
+                Game information screens are full of short terms. These six come up most often in Y999 slot games and
+                other online games.
+              </p>
+            </div>
+            <Button to="/guide/gaming-terms-glossary" variant="ghost">
+              Full glossary <ArrowRight size={16} aria-hidden="true" />
+            </Button>
+          </div>
+          <dl className="glossary">
+            {GLOSSARY.map((g) => (
+              <div key={g.term} className="card glossary__item">
+                <dt>{g.term}</dt>
+                <dd>{g.def}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      <section className="section section--alt" aria-label="Responsible gaming and scam safety">
+        <div className="container split">
+          <div className="card split__panel">
+            <div className="split__head">
+              <span className="icon-tile" aria-hidden="true">
+                <ListChecks size={24} />
+              </span>
+              <h2 className="split__title">Responsible gaming checklist</h2>
+            </div>
+            <p className="card__text">
+              Ask yourself these six questions before any session. If you cannot tick every box, today may be a good
+              day to skip playing.
+            </p>
+            <ul className="mini-list">
+              {RG_CHECKLIST.map((c) => (
+                <li key={c}>
+                  <CheckCircle2 size={16} aria-hidden="true" /> {c}
+                </li>
+              ))}
+            </ul>
+            <Button to="/safety" variant="outline" size="sm">
+              More safety tips
+            </Button>
+          </div>
+          <div className="card split__panel">
+            <div className="split__head">
+              <span className="icon-tile icon-tile--warn" aria-hidden="true">
+                <ShieldAlert size={24} />
+              </span>
+              <h2 className="split__title">How to stay safe from gaming scams</h2>
+            </div>
+            <p className="card__text">
+              Fraudsters target gaming fans because excitement makes people act fast. Watch for these four warning
+              signs.
+            </p>
+            <div className="scam-list">
+              {SCAM_TIPS.map((t) => (
+                <div key={t.title} className="scam-list__item">
+                  <AlertTriangle size={18} aria-hidden="true" />
+                  <div>
+                    <h3>{t.title}</h3>
+                    <p>{t.text}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section className="section" aria-labelledby="mobile-title">
         <div className="container two-col">
           <div className="prose">
@@ -421,7 +667,34 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section" aria-labelledby="faq-preview-title">
+      <section className="section" aria-labelledby="updates-title">
+        <div className="container">
+          <div className="section__head">
+            <div>
+              <span className="eyebrow">
+                <Sparkles size={14} aria-hidden="true" /> What’s new
+              </span>
+              <h2 id="updates-title" className="section__title">
+                Latest updates
+              </h2>
+              <p className="section__subtitle">Recent improvements to the Y999 Game website.</p>
+            </div>
+          </div>
+          <div className="grid grid--3">
+            {UPDATES.map((u) => (
+              <article key={u.title} className="card feature-card update-card">
+                <span className="update-card__date">
+                  <CalendarDays size={14} aria-hidden="true" /> {u.date}
+                </span>
+                <h3 className="card__title">{u.title}</h3>
+                <p className="card__text">{u.text}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section section--alt" aria-labelledby="faq-preview-title">
         <div className="container faq-preview">
           <div>
             <span className="eyebrow">FAQ</span>

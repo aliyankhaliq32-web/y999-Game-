@@ -42,7 +42,8 @@
   }
 
   .steps,
-  .tips-list {
+  .tips-list,
+  .glossary {
     grid-template-columns: repeat(2, 1fr);
   }
 
@@ -97,7 +98,8 @@
   .faq-preview,
   .start-here,
   .faq-layout,
-  .two-col {
+  .two-col,
+  .split {
     grid-template-columns: 1fr;
     gap: 28px;
   }
@@ -229,7 +231,8 @@
   .grid--3,
   .grid--4,
   .steps,
-  .tips-list {
+  .tips-list,
+  .glossary {
     grid-template-columns: 1fr;
   }
 
@@ -244,6 +247,10 @@
   .spotlight__item {
     flex-direction: column;
     padding: 22px;
+  }
+
+  .split__panel {
+    padding: 22px 18px;
   }
 
   .tag-list {
