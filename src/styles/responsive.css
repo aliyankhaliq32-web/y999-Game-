@@ -3,6 +3,22 @@
    Desktop ≥1100 · Laptop/tablet 1099–769 · Tablet ≤768 · Mobile ≤480
    ========================================================================== */
 
+/* ----- Narrow desktop: tighten header spacing ----- */
+@media (max-width: 1280px) {
+  .header__inner {
+    gap: 16px;
+  }
+
+  .nav__link {
+    padding: 8px 9px;
+  }
+
+  .header__actions,
+  .header__auth {
+    gap: 8px;
+  }
+}
+
 /* ----- Below wide desktop: collapse nav into hamburger ----- */
 @media (max-width: 1099px) {
   .nav,
@@ -15,6 +31,10 @@
   }
 
   .header__burger {
+    display: inline-grid;
+  }
+
+  .header__download-icon {
     display: inline-grid;
   }
 

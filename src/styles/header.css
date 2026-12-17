@@ -179,3 +179,32 @@
 [data-theme='light'] .logo__img {
   filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.35));
 }
+
+/* Download button */
+.btn--download {
+  border-color: var(--green-border);
+  background: var(--green-dark);
+  color: var(--green);
+}
+
+.btn--download:hover {
+  border-color: var(--green);
+  transform: translateY(-2px);
+}
+
+.btn--download svg {
+  transition: transform 0.25s var(--ease);
+}
+
+.btn--download:hover svg {
+  transform: translateY(2px);
+}
+
+.header__download-icon {
+  display: none;
+  color: var(--green);
+}
+
+.mobile-menu__download {
+  margin-top: 12px;
+}

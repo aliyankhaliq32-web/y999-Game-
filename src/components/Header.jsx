@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
-import { Search, Menu, X, LogIn, UserPlus, Info, Sun, Moon } from 'lucide-react';
+import { Search, Menu, X, LogIn, UserPlus, Info, Sun, Moon, Download } from 'lucide-react';
 import Logo from './Logo';
 import Button from './Button';
 import Modal from './Modal';
-import { NAV_LINKS } from '../data/site';
+import { NAV_LINKS, DOWNLOAD_URL } from '../data/site';
 import useTheme from '../hooks/useTheme';
 
 export default function Header() {
@@ -85,7 +85,13 @@ export default function Header() {
           >
             {searchOpen ? <X size={20} /> : <Search size={20} />}
           </button>
+          <DownloadLink className="icon-btn header__download-icon" label="Download the app">
+            <Download size={20} aria-hidden="true" />
+          </DownloadLink>
           <div className="header__auth">
+            <DownloadLink className="btn btn--download btn--sm" label="Download the app">
+              <Download size={16} aria-hidden="true" /> Download
+            </DownloadLink>
             <Button variant="outline" size="sm" onClick={() => openDemo('Login')}>
               Login
             </Button>
@@ -139,6 +145,9 @@ export default function Header() {
               </li>
             ))}
           </ul>
+          <DownloadLink className="btn btn--download btn--md btn--block mobile-menu__download" label="Download the app">
+            <Download size={18} aria-hidden="true" /> Download App
+          </DownloadLink>
           <div className="mobile-menu__auth">
             <Button variant="outline" block onClick={() => openDemo('Login')}>
               <LogIn size={18} /> Login
@@ -173,5 +182,21 @@ export default function Header() {
         </Button>
       </Modal>
     </header>
+  );
+}
+
+/** Internal path → router link; external URL → new tab. */
+function DownloadLink({ className, label, children }) {
+  if (DOWNLOAD_URL.startsWith('/')) {
+    return (
+      <Link to={DOWNLOAD_URL} className={className} aria-label={label} title={label}>
+        {children}
+      </Link>
+    );
+  }
+  return (
+    <a href={DOWNLOAD_URL} className={className} aria-label={label} title={label} target="_blank" rel="noopener noreferrer">
+      {children}
+    </a>
   );
 }
