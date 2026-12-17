@@ -37,7 +37,7 @@ const CONTENT = {
       },
       {
         h: 'No real-money services',
-        p: 'This website does not offer real-money gaming, deposits, withdrawals or account registration. Login and Register buttons are demo interfaces only.',
+        p: 'This website does not itself offer real-money gaming, deposits, withdrawals or account registration. The Download, Login and Register buttons link to the external Y999 site (55y999.com), which is run separately; its own terms and privacy policy apply there. Gaming involves financial risk and is only for adults aged 18 and over.',
       },
       {
         h: 'Demo content',

@@ -68,7 +68,7 @@ export const faqGroups = [
       {
         question: 'Do I need to register?',
         answer:
-          'No. You can read every page of this website without an account. The Login and Register buttons are demo placeholders only: no accounts are created and no personal data is stored.',
+          'No. You can read every page of this website without an account. The Login and Register buttons open the external Y999 site in a new tab, and any account is created there, not on this website. This website does not collect or store your login details.',
       },
       {
         question: 'Does Y999 Game offer bonuses?',

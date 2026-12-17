@@ -1,10 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
-import { Search, Menu, X, LogIn, UserPlus, Info, Sun, Moon, Download } from 'lucide-react';
+import { NavLink, useLocation, useNavigate } from 'react-router-dom';
+import { Search, Menu, X, LogIn, UserPlus, Sun, Moon, Download } from 'lucide-react';
 import Logo from './Logo';
 import Button from './Button';
-import Modal from './Modal';
-import { NAV_LINKS } from '../data/site';
+import { NAV_LINKS, LOGIN_URL, REGISTER_URL } from '../data/site';
 import DownloadLink from './DownloadLink';
 import useTheme from '../hooks/useTheme';
 
@@ -12,7 +11,6 @@ export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState('');
-  const [demoAction, setDemoAction] = useState(null); // 'Login' | 'Register' | null
   const [scrolled, setScrolled] = useState(false);
   const { theme, toggle: toggleTheme } = useTheme();
   const nextTheme = theme === 'dark' ? 'light' : 'dark';
@@ -42,11 +40,6 @@ export default function Header() {
     const q = query.trim();
     navigate(q ? `/games?q=${encodeURIComponent(q)}` : '/games');
     setQuery('');
-  };
-
-  const openDemo = (action) => {
-    setMenuOpen(false);
-    setDemoAction(action);
   };
 
   return (
@@ -93,12 +86,12 @@ export default function Header() {
             <DownloadLink className="btn btn--download btn--sm" label="Download the app">
               <Download size={16} aria-hidden="true" /> Download
             </DownloadLink>
-            <Button variant="outline" size="sm" onClick={() => openDemo('Login')}>
+            <DownloadLink href={LOGIN_URL} className="btn btn--outline btn--sm" label="Login to Y999">
               Login
-            </Button>
-            <Button size="sm" onClick={() => openDemo('Register')}>
+            </DownloadLink>
+            <DownloadLink href={REGISTER_URL} className="btn btn--primary btn--sm" label="Register a Y999 account">
               Register
-            </Button>
+            </DownloadLink>
           </div>
           <button
             type="button"
@@ -150,38 +143,16 @@ export default function Header() {
             <Download size={18} aria-hidden="true" /> Download App
           </DownloadLink>
           <div className="mobile-menu__auth">
-            <Button variant="outline" block onClick={() => openDemo('Login')}>
-              <LogIn size={18} /> Login
-            </Button>
-            <Button block onClick={() => openDemo('Register')}>
-              <UserPlus size={18} /> Register
-            </Button>
+            <DownloadLink href={LOGIN_URL} className="btn btn--outline btn--md btn--block" label="Login to Y999">
+              <LogIn size={18} aria-hidden="true" /> Login
+            </DownloadLink>
+            <DownloadLink href={REGISTER_URL} className="btn btn--primary btn--md btn--block" label="Register a Y999 account">
+              <UserPlus size={18} aria-hidden="true" /> Register
+            </DownloadLink>
           </div>
         </nav>
       </div>
 
-      <Modal open={Boolean(demoAction)} title={`${demoAction ?? ''} (Demo)`} onClose={() => setDemoAction(null)}>
-        <div className="notice">
-          <Info size={20} aria-hidden="true" />
-          <p>
-            {demoAction} is a demo interface only. This website does not create accounts, collect passwords or
-            handle any payments. Account features will only be enabled once a legitimate, secure backend service is
-            connected.
-          </p>
-        </div>
-        <p className="modal__links">
-          Learn how to do this safely on any gaming platform:{' '}
-          <Link
-            to={demoAction === 'Register' ? '/guide/how-to-register-an-account' : '/guide/how-to-login-securely'}
-            onClick={() => setDemoAction(null)}
-          >
-            {demoAction === 'Register' ? 'How to Register an Account Safely' : 'How to Log In Securely'}
-          </Link>
-        </p>
-        <Button block onClick={() => setDemoAction(null)}>
-          Got it
-        </Button>
-      </Modal>
     </header>
   );
 }

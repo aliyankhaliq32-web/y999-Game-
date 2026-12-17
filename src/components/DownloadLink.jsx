@@ -1,17 +1,20 @@
 import { Link } from 'react-router-dom';
 import { DOWNLOAD_URL } from '../data/site';
 
-/** Internal path → router link; external URL → new tab. */
-export default function DownloadLink({ className, label, children }) {
-  if (DOWNLOAD_URL.startsWith('/')) {
+/**
+ * Link used by the Download / Login / Register buttons.
+ * Internal path → router link; external URL → new tab.
+ */
+export default function DownloadLink({ href = DOWNLOAD_URL, className, label, children }) {
+  if (href.startsWith('/')) {
     return (
-      <Link to={DOWNLOAD_URL} className={className} aria-label={label} title={label}>
+      <Link to={href} className={className} aria-label={label} title={label}>
         {children}
       </Link>
     );
   }
   return (
-    <a href={DOWNLOAD_URL} className={className} aria-label={label} title={label} target="_blank" rel="noopener noreferrer">
+    <a href={href} className={className} aria-label={label} title={label} target="_blank" rel="noopener noreferrer">
       {children}
     </a>
   );

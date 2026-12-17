@@ -802,8 +802,12 @@ export default function Home() {
             <div className="download-cta__text">
               <h2 id="dl-title">Download the Y999 App</h2>
               <p>
-                Get the app on your phone and play anytime. Always download from the official source, and our
-                step-by-step guide shows you how to check it before you install.
+                Get the app on your phone and play anytime. Download Now opens the Y999 site in a new tab. New to
+                installing apps? Read our{' '}
+                <Link to="/guide/how-to-download-safely" className="text-link">
+                  safe download guide
+                </Link>{' '}
+                first.
               </p>
             </div>
             <DownloadLink className="btn btn--primary btn--lg download-cta__btn" label="Download the Y999 app">

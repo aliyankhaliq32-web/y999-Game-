@@ -8,9 +8,12 @@ export const SITE = {
     'Y999 Game is a clean, mobile-friendly guide to online gaming categories, Y999 game guides and responsible gaming tips.',
 };
 
-// Where the header Download button points. Replace with the official
-// download page URL (https://...) once it is confirmed.
-export const DOWNLOAD_URL = '/guide/how-to-download-safely';
+// External Y999 site used by every Download, Login and Register button.
+// Change it here once and all buttons follow.
+export const Y999_URL = 'https://www.55y999.com/?dl=530kdv';
+export const DOWNLOAD_URL = Y999_URL;
+export const LOGIN_URL = Y999_URL;
+export const REGISTER_URL = Y999_URL;
 
 export const NAV_LINKS = [
   { to: '/', label: 'Home' },
