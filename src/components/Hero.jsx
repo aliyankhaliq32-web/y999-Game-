@@ -43,9 +43,9 @@ export default function Hero() {
         <div className="hero__art">
           <ArtImage
             name="hero"
-            alt="Y999 Game slot machine with a crown, playing cards, dice, chips and a game controller"
-            width={412}
-            height={486}
+            alt="Y999 Game logo with a crown in front of a smartphone showing game categories, with dice, a chip and a game controller"
+            width={1200}
+            height={800}
             eager
             className="hero__img"
           />

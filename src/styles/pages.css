@@ -92,7 +92,7 @@
 .hero__inner {
   position: relative;
   display: grid;
-  grid-template-columns: 1.05fr 1fr;
+  grid-template-columns: 1fr 1.1fr;
   align-items: center;
   gap: 48px;
 }
@@ -1478,7 +1478,7 @@
 
 .hero__img {
   width: 100%;
-  max-width: 440px;
+  max-width: 600px;
 }
 
 .page-hero__img {
