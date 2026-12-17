@@ -117,8 +117,12 @@
 .hero__actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 14px;
+  gap: 10px;
   margin-top: 32px;
+}
+
+.hero__actions .btn--lg {
+  padding-inline: 18px;
 }
 
 .hero__stats {

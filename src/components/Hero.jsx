@@ -1,5 +1,6 @@
-import { ArrowRight, Sparkles } from 'lucide-react';
+import { ArrowRight, Download, Sparkles } from 'lucide-react';
 import Button from './Button';
+import DownloadLink from './DownloadLink';
 import { ArtImage } from './Illustrations';
 import { categories } from '../data/games';
 import { guides } from '../data/guides';
@@ -24,6 +25,9 @@ export default function Hero() {
             <Button to="/games" size="lg">
               Explore Games <ArrowRight size={18} aria-hidden="true" />
             </Button>
+            <DownloadLink className="btn btn--download btn--lg" label="Download the Y999 app">
+              <Download size={18} aria-hidden="true" /> Download App
+            </DownloadLink>
             <Button to="/about" variant="outline" size="lg">
               Learn More
             </Button>
