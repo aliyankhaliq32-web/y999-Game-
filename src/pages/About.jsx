@@ -1,7 +1,7 @@
 import { Target, LayoutGrid, MousePointerClick, Smartphone, CheckCircle2, Eye, Scale, ShieldCheck, Zap } from 'lucide-react';
 import PageHeader from '../components/PageHeader';
 import Button from '../components/Button';
-import { AboutArt } from '../components/Illustrations';
+import { ArtImage } from '../components/Illustrations';
 import usePageMeta from '../hooks/usePageMeta';
 import { categories } from '../data/games';
 
@@ -51,7 +51,16 @@ export default function About() {
         eyebrow="Who we are"
         title="About Y999 Game"
         subtitle="Y999 Game is a modern, easy-to-use guide to online gaming entertainment, built to help players explore categories, learn the basics and play responsibly."
-        art={<AboutArt className="page-hero__svg" />}
+        art={
+          <ArtImage
+            name="about"
+            alt="Smartphone showing Y999 Game categories with playing cards, chips and dice"
+            width={356}
+            height={486}
+            eager
+            className="page-hero__img"
+          />
+        }
       />
 
       <section className="section section--top-tight" aria-labelledby="intro-title">

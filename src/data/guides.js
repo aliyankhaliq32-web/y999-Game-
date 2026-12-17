@@ -21,6 +21,7 @@ import {
 export const guides = [
   {
     slug: 'how-to-get-started',
+    image: 'guide-get-started',
     title: 'How to Get Started',
     icon: Rocket,
     topic: 'Basics',
@@ -59,6 +60,7 @@ export const guides = [
   },
   {
     slug: 'understanding-slot-games',
+    image: 'guide-slot-games',
     title: 'Understanding Slot Games',
     icon: Cherry,
     topic: 'Game types',
@@ -97,6 +99,7 @@ export const guides = [
   },
   {
     slug: 'online-gaming-tips',
+    image: 'guide-gaming-tips',
     title: 'Online Gaming Tips',
     icon: Lightbulb,
     topic: 'Tips',
@@ -135,6 +138,7 @@ export const guides = [
   },
   {
     slug: 'mobile-gaming-guide',
+    image: 'guide-mobile',
     title: 'Mobile Gaming Guide',
     icon: Smartphone,
     topic: 'Mobile',
@@ -173,6 +177,7 @@ export const guides = [
   },
   {
     slug: 'exploring-game-categories',
+    image: 'guide-categories',
     title: 'Exploring Game Categories',
     icon: LayoutGrid,
     topic: 'Game types',
@@ -211,6 +216,7 @@ export const guides = [
   },
   {
     slug: 'responsible-gaming',
+    image: 'guide-responsible',
     title: 'Responsible Gaming',
     icon: ShieldCheck,
     topic: 'Safety',
@@ -249,6 +255,7 @@ export const guides = [
   },
   {
     slug: 'card-games-explained',
+    image: 'guide-card-games',
     title: 'Card Games Explained',
     icon: Spade,
     topic: 'Game types',
@@ -287,6 +294,7 @@ export const guides = [
   },
   {
     slug: 'fishing-games-explained',
+    image: 'guide-fishing',
     title: 'Fishing Games Explained',
     icon: Fish,
     topic: 'Game types',
@@ -321,6 +329,7 @@ export const guides = [
   },
   {
     slug: 'mini-games-quick-guide',
+    image: 'guide-mini-games',
     title: 'Mini Games Quick Guide',
     icon: Gamepad2,
     topic: 'Game types',
@@ -354,6 +363,7 @@ export const guides = [
   },
   {
     slug: 'account-security-basics',
+    image: 'guide-security',
     title: 'Account Security Basics',
     icon: KeyRound,
     topic: 'Safety',
@@ -392,6 +402,7 @@ export const guides = [
   },
   {
     slug: 'spotting-scams-and-fake-apps',
+    image: 'guide-scams',
     title: 'Spotting Scams and Fake Apps',
     icon: AlertTriangle,
     topic: 'Safety',
@@ -430,6 +441,7 @@ export const guides = [
   },
   {
     slug: 'gaming-terms-glossary',
+    image: 'guide-glossary',
     title: 'Gaming Terms Glossary',
     icon: BookA,
     topic: 'Basics',
@@ -471,6 +483,7 @@ export const guides = [
   },
   {
     slug: 'understanding-game-bonuses',
+    image: 'guide-bonuses',
     title: 'Understanding Game Bonuses',
     icon: Gift,
     topic: 'Basics',

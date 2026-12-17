@@ -3,7 +3,7 @@ import { BookOpen, Clock, ShieldCheck } from 'lucide-react';
 import PageHeader from '../components/PageHeader';
 import GuideCard from '../components/GuideCard';
 import Button from '../components/Button';
-import { ControllerArt } from '../components/Illustrations';
+import { ArtImage } from '../components/Illustrations';
 import usePageMeta from '../hooks/usePageMeta';
 import { guides, guideTopics } from '../data/guides';
 
@@ -27,7 +27,16 @@ export default function Guide() {
         eyebrow="Y999 Game Guide"
         title="Game Guide"
         subtitle="Clear, beginner-friendly articles that explain gaming categories, share practical tips and help you play smarter and safer."
-        art={<ControllerArt className="page-hero__svg" />}
+        art={
+          <ArtImage
+            name="guide-controller"
+            alt="Open Y999 game guide book with a lightbulb and gaming chip"
+            width={360}
+            height={486}
+            eager
+            className="page-hero__img"
+          />
+        }
       />
 
       <section className="section section--top-tight" aria-labelledby="start-title">

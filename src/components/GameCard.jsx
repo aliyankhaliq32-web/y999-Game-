@@ -7,7 +7,7 @@ export default function GameCard({ game, index = 0, onDetails }) {
   return (
     <article className="card game-card">
       <div className="game-card__media">
-        <Thumb icon={category.icon} label={`${game.title} thumbnail`} variant={index} />
+        <Thumb icon={category.icon} image={category.image} label={`${game.title} thumbnail`} variant={index} />
         <span className="badge badge--demo">Demo</span>
       </div>
       <div className="game-card__body">

@@ -6,7 +6,7 @@ export default function GuideCard({ guide, index = 0, headingLevel = 3 }) {
   const Heading = `h${headingLevel}`;
   return (
     <article className="card guide-card">
-      <Thumb icon={guide.icon} label={`${guide.title} illustration`} variant={index} />
+      <Thumb icon={guide.icon} image={guide.image} label={`${guide.title} illustration`} variant={index} />
       <div className="guide-card__body">
         <span className="guide-card__meta">
           <Clock size={14} aria-hidden="true" /> {guide.readTime}

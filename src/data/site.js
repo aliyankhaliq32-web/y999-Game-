@@ -3,7 +3,7 @@
 export const SITE = {
   name: 'Y999 Game',
   url: 'https://www.your-domain.com',
-  ogImage: '/og-image.svg',
+  ogImage: '/og-image.jpg',
   description:
     'Y999 Game is a clean, mobile-friendly guide to online gaming categories, Y999 game guides and responsible gaming tips.',
 };

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Mail, Clock, HelpCircle, CheckCircle2, AlertCircle, Send, ShieldAlert, BookOpen, LayoutGrid, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import PageHeader from '../components/PageHeader';
+import { ArtImage } from '../components/Illustrations';
 import Button from '../components/Button';
 import usePageMeta from '../hooks/usePageMeta';
 
@@ -104,6 +105,16 @@ export default function Contact() {
         eyebrow="Get in touch"
         title="Contact Us"
         subtitle="Have a question about Y999 Game, our guides or responsible gaming? Fill in the form below."
+        art={
+          <ArtImage
+            name="contact"
+            alt="Envelope with a paper plane, chat bubble and headset for Y999 Game support"
+            width={300}
+            height={486}
+            eager
+            className="page-hero__img"
+          />
+        }
       />
       <section className="section section--top-tight" aria-label="Contact form">
         <div className="container contact-grid">

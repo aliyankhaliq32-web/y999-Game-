@@ -2,7 +2,7 @@ import { Clock, Heart, Lock, FileText, DownloadCloud, LifeBuoy, AlertTriangle, C
 import { Link } from 'react-router-dom';
 import PageHeader from '../components/PageHeader';
 import Button from '../components/Button';
-import { ShieldArt } from '../components/Illustrations';
+import { ArtImage } from '../components/Illustrations';
 import usePageMeta from '../hooks/usePageMeta';
 
 const TIPS = [
@@ -83,7 +83,16 @@ export default function Safety() {
         eyebrow="Safety first"
         title="Responsible Gaming"
         subtitle="Online gaming should always be safe, balanced and enjoyable. These simple habits help you stay in control."
-        art={<ShieldArt className="page-hero__svg page-hero__svg--sm" />}
+        art={
+          <ArtImage
+            name="safety-shield"
+            alt="Green shield with a checkmark, padlock and clock representing responsible gaming"
+            width={358}
+            height={486}
+            eager
+            className="page-hero__img"
+          />
+        }
       />
 
       <section className="section section--top-tight" aria-label="Responsible gaming tips">

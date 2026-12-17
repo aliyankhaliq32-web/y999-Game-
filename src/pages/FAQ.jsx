@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 import PageHeader from '../components/PageHeader';
+import { ArtImage } from '../components/Illustrations';
 import Button from '../components/Button';
 import usePageMeta from '../hooks/usePageMeta';
 import { faqGroups } from '../data/faqs';
@@ -22,6 +23,16 @@ export default function FAQ() {
         eyebrow="Help centre"
         title="Frequently Asked Questions"
         subtitle="Quick answers about this website, how to explore Y999 gaming categories, staying safe online and playing responsibly."
+        art={
+          <ArtImage
+            name="faq-banner"
+            alt="Glowing green question mark with a crown and chat bubbles"
+            width={298}
+            height={486}
+            eager
+            className="page-hero__img"
+          />
+        }
       />
       <section className="section section--top-tight" aria-label="Questions and answers">
         <div className="container faq-layout">

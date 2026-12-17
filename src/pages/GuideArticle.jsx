@@ -32,7 +32,7 @@ export default function GuideArticle() {
             <ArrowLeft size={16} aria-hidden="true" /> Back to Game Guide
           </Link>
           <header className="article__header">
-            <Thumb icon={guide.icon} label={`${guide.title} illustration`} />
+            <Thumb icon={guide.icon} image={guide.image} label={`${guide.title} illustration`} />
             <div>
               <span className="guide-card__meta">
                 <span className="article__topic">{guide.topic}</span>

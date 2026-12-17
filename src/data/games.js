@@ -7,6 +7,7 @@ import { Flame, Cherry, Gamepad2, Spade, Fish, Joystick, Compass, Puzzle } from 
 export const categories = [
   {
     id: 'hot',
+    image: 'cat-hot',
     name: 'Hot Games',
     icon: Flame,
     featured: true,
@@ -17,6 +18,7 @@ export const categories = [
   },
   {
     id: 'slot',
+    image: 'cat-slot',
     name: 'Slot Games',
     icon: Cherry,
     featured: true,
@@ -27,6 +29,7 @@ export const categories = [
   },
   {
     id: 'mini',
+    image: 'cat-mini',
     name: 'Mini Games',
     icon: Gamepad2,
     featured: true,
@@ -37,6 +40,7 @@ export const categories = [
   },
   {
     id: 'card',
+    image: 'cat-card',
     name: 'Card Games',
     icon: Spade,
     featured: true,
@@ -47,6 +51,7 @@ export const categories = [
   },
   {
     id: 'fishing',
+    image: 'cat-fishing',
     name: 'Fishing Games',
     icon: Fish,
     featured: true,
@@ -57,6 +62,7 @@ export const categories = [
   },
   {
     id: 'arcade',
+    image: 'cat-arcade',
     name: 'Arcade Games',
     icon: Joystick,
     featured: false,
@@ -67,6 +73,7 @@ export const categories = [
   },
   {
     id: 'adventure',
+    image: 'cat-adventure',
     name: 'Adventure Games',
     icon: Compass,
     featured: false,
@@ -77,6 +84,7 @@ export const categories = [
   },
   {
     id: 'puzzle',
+    image: 'cat-puzzle',
     name: 'Puzzle Games',
     icon: Puzzle,
     featured: false,

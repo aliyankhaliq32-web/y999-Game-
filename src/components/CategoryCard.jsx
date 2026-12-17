@@ -5,7 +5,7 @@ import { Thumb } from './Illustrations';
 export default function CategoryCard({ category, index = 0 }) {
   return (
     <article className="card category-card">
-      <Thumb icon={category.icon} label={`${category.name} icon`} variant={index} />
+      <Thumb icon={category.icon} image={category.image} label={`${category.name} icon`} variant={index} />
       <div className="category-card__body">
         <h3 className="card__title">{category.name}</h3>
         <p className="card__text">{category.description}</p>

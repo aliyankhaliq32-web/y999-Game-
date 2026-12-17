@@ -1,6 +1,6 @@
 import { ArrowRight, Sparkles } from 'lucide-react';
 import Button from './Button';
-import { HeroArt } from './Illustrations';
+import { ArtImage } from './Illustrations';
 import { categories } from '../data/games';
 import { guides } from '../data/guides';
 
@@ -41,7 +41,14 @@ export default function Hero() {
           </ul>
         </div>
         <div className="hero__art">
-          <HeroArt className="hero__svg" />
+          <ArtImage
+            name="hero"
+            alt="Y999 Game slot machine with a crown, playing cards, dice, chips and a game controller"
+            width={412}
+            height={486}
+            eager
+            className="hero__img"
+          />
         </div>
       </div>
     </section>

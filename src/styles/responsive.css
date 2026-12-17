@@ -87,6 +87,16 @@
     max-width: 240px;
   }
 
+  .hero__img {
+    max-width: 340px;
+    margin-inline: auto;
+  }
+
+  .page-hero__img {
+    max-width: 220px;
+    margin-inline: auto;
+  }
+
   .grid--3,
   .grid--games {
     grid-template-columns: repeat(2, 1fr);

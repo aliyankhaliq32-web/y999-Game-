@@ -5,7 +5,7 @@ import PageHeader from '../components/PageHeader';
 import GameCard from '../components/GameCard';
 import Button from '../components/Button';
 import Modal from '../components/Modal';
-import { Thumb } from '../components/Illustrations';
+import { Thumb, ArtImage } from '../components/Illustrations';
 import usePageMeta from '../hooks/usePageMeta';
 import { categories, games, getCategory } from '../data/games';
 
@@ -51,6 +51,16 @@ export default function Games() {
         eyebrow="Y999 Gaming"
         title="All Games"
         subtitle="Discover Different Gaming Categories at Y999."
+        art={
+          <ArtImage
+            name="games-banner"
+            alt="Y999 game categories: slot reels, playing cards, fishing, roulette and puzzle pieces"
+            width={462}
+            height={486}
+            eager
+            className="page-hero__img"
+          />
+        }
       />
 
       <section className="section section--top-tight" aria-labelledby="games-list-title">
@@ -188,7 +198,7 @@ export default function Games() {
       <Modal open={Boolean(selected)} title={selected ? `${selected.title} (Demo)` : ''} onClose={closeDetails}>
         {selected && (
           <div className="game-details">
-            <Thumb icon={selectedCat.icon} label={`${selected.title} thumbnail`} />
+            <Thumb icon={selectedCat.icon} image={selectedCat.image} label={`${selected.title} thumbnail`} />
             <dl className="details-list">
               <div>
                 <dt>Category</dt>

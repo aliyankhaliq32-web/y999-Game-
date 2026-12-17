@@ -1466,3 +1466,44 @@
   font-size: 0.82rem;
   font-weight: 700;
 }
+
+/* ---------- Photo-style artwork ---------- */
+.art-image {
+  display: block;
+  height: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 24px 60px -30px rgba(57, 255, 20, 0.45);
+}
+
+.hero__img {
+  width: 100%;
+  max-width: 440px;
+}
+
+.page-hero__img {
+  width: 100%;
+  max-width: 300px;
+}
+
+.thumb--image {
+  aspect-ratio: 5 / 4;
+  background: var(--green-dark);
+}
+
+.thumb--image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s var(--ease);
+}
+
+.category-card:hover .thumb--image img,
+.game-card:hover .thumb--image img,
+.guide-card:hover .thumb--image img {
+  transform: scale(1.06);
+}
+
+.category-card .thumb--image {
+  aspect-ratio: 1 / 0.85;
+}
