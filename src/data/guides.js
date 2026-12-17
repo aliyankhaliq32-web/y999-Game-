@@ -530,6 +530,7 @@ export const guides = [
   },
   {
     slug: 'how-to-download-safely',
+    image: 'guide-download',
     title: 'How to Download a Gaming App Safely',
     icon: Download,
     topic: 'Account',
@@ -572,6 +573,7 @@ export const guides = [
   },
   {
     slug: 'how-to-register-an-account',
+    image: 'guide-register',
     title: 'How to Register an Account Safely',
     icon: UserPlus,
     topic: 'Account',
@@ -614,6 +616,7 @@ export const guides = [
   },
   {
     slug: 'how-to-login-securely',
+    image: 'guide-login',
     title: 'How to Log In Securely',
     icon: LogIn,
     topic: 'Account',
@@ -656,6 +659,7 @@ export const guides = [
   },
   {
     slug: 'how-to-deposit-safely',
+    image: 'guide-deposit',
     title: 'How to Deposit Safely',
     icon: Wallet,
     topic: 'Account',
