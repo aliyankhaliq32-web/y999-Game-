@@ -32,6 +32,7 @@ import {
   CalendarDays,
 } from 'lucide-react';
 import Hero from '../components/Hero';
+import AuthorBox from '../components/AuthorBox';
 import CategoryCard from '../components/CategoryCard';
 import GuideCard from '../components/GuideCard';
 import Button from '../components/Button';
@@ -786,6 +787,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <AuthorBox />
     </>
   );
 }

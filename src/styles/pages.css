@@ -1737,3 +1737,164 @@
   margin-top: 2px;
   color: var(--green);
 }
+
+/* ---------- Author box ---------- */
+.author-box {
+  position: relative;
+  overflow: hidden;
+  padding: 36px;
+  border: 1px solid var(--green-border);
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(circle at 85% 20%, rgba(57, 255, 20, 0.12), transparent 45%),
+    linear-gradient(135deg, var(--green-dark), var(--card) 55%);
+  box-shadow: 0 0 0 1px rgba(57, 255, 20, 0.08), 0 30px 60px -40px rgba(57, 255, 20, 0.45);
+}
+
+.author-box::before {
+  /* light trail along the top edge */
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 8%;
+  width: 55%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--green), transparent);
+  opacity: 0.8;
+}
+
+.author-box__top {
+  display: grid;
+  grid-template-columns: 240px 1fr 260px;
+  gap: 36px;
+  align-items: center;
+}
+
+.author-box__photo {
+  position: relative;
+  padding: 10px;
+}
+
+.author-box__photo::before {
+  /* offset neon outline for the angled frame */
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--green);
+  clip-path: polygon(14% 0, 100% 0, 100% 86%, 86% 100%, 0 100%, 0 14%);
+  filter: drop-shadow(0 0 14px var(--green));
+  opacity: 0.9;
+}
+
+.author-box__frame {
+  position: relative;
+  aspect-ratio: 5 / 6;
+  overflow: hidden;
+  background: #050907;
+  clip-path: polygon(13% 0, 100% 0, 100% 87%, 87% 100%, 0 100%, 0 13%);
+}
+
+.author-box__frame img,
+.author-box__placeholder {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.author-box__eyebrow {
+  margin-bottom: 10px;
+  color: var(--green);
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.author-box__name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 12px;
+  font-size: clamp(2.2rem, 4vw, 3.2rem);
+  font-weight: 900;
+  letter-spacing: 0.01em;
+  line-height: 1.05;
+}
+
+.author-box__badge {
+  color: var(--green);
+  filter: drop-shadow(0 0 6px var(--green-border));
+}
+
+.author-box__role {
+  margin-top: 8px;
+  color: var(--white);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.author-box__bio {
+  max-width: 560px;
+  margin-top: 14px;
+  color: var(--text-2);
+}
+
+.author-box__socials {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.author-box__socials a {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--green-border);
+  border-radius: 12px;
+  color: var(--green);
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+.author-box__socials a:hover {
+  background: var(--green-soft);
+  transform: translateY(-2px);
+}
+
+.author-box__art svg {
+  width: 100%;
+  height: auto;
+}
+
+.author-box__highlights {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-top: 32px;
+  padding-top: 26px;
+  border-top: 1px solid var(--border);
+}
+
+.author-box__highlights li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+  font-weight: 700;
+  font-size: 0.92rem;
+  transition: border-color 0.2s;
+}
+
+.author-box__highlights li:hover {
+  border-color: var(--green-border);
+}
+
+.author-box__highlights .icon-tile {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+}
