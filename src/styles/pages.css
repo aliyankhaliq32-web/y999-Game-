@@ -80,12 +80,9 @@
 .hero::before {
   content: '';
   position: absolute;
-  top: -200px;
-  right: -120px;
-  width: 620px;
-  height: 620px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(57, 255, 20, 0.1), transparent 65%);
+  inset: 0;
+  background: url('../assets/images/casino-bg.svg') center / cover no-repeat;
+  opacity: var(--bg-art-opacity);
   pointer-events: none;
 }
 

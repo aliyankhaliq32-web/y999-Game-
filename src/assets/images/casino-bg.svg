@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="glowR" cx="82%" cy="30%" r="55%">
+      <stop offset="0" stop-color="#1c4a22" stop-opacity="0.75"/>
+      <stop offset="0.55" stop-color="#102014" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#050907" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowL" cx="5%" cy="100%" r="45%">
+      <stop offset="0" stop-color="#1a4420" stop-opacity="0.6"/>
+      <stop offset="1" stop-color="#050907" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="wave" x1="0" x2="1">
+      <stop offset="0" stop-color="#39FF14" stop-opacity="0"/>
+      <stop offset="0.3" stop-color="#39FF14" stop-opacity="0.55"/>
+      <stop offset="0.75" stop-color="#39FF14" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#39FF14" stop-opacity="0.2"/>
+    </linearGradient>
+    <filter id="blur6" x="-10%" y="-50%" width="120%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
+    <filter id="blur2"><feGaussianBlur stdDeviation="1.5"/></filter>
+  </defs>
+
+  <!-- atmosphere -->
+  <rect width="1920" height="1080" fill="url(#glowR)"/>
+  <rect width="1920" height="1080" fill="url(#glowL)"/>
+
+  <!-- faint roulette wheel, top-right corner -->
+  <g transform="translate(1690 170)" fill="none" stroke="#39FF14" opacity="0.13">
+    <circle r="330" stroke-width="2"/>
+    <circle r="290" stroke-width="1"/>
+    <circle r="230" stroke-width="10" stroke-dasharray="20 16" opacity="0.6"/>
+    <circle r="160" stroke-width="1.5"/>
+    <circle r="60" stroke-width="2"/>
+    <g stroke-width="1.2">
+      <path d="M0-290V-160M0 160V290M-290 0H-160M160 0H290"/>
+      <path d="M205-205L113-113M-205 205L-113 113M-205-205L-113-113M205 205L113 113"/>
+      <path d="M268-111L148-61M-268 111L-148 61M111 268L61 148M-111-268L-61-148"/>
+      <path d="M268 111L148 61M-268-111L-148-61M-111 268L-61 148M111-268L61-148"/>
+    </g>
+  </g>
+
+  <!-- poker chip outlines, bottom-right -->
+  <g fill="none" stroke="#39FF14" opacity="0.16">
+    <g transform="translate(1600 900)">
+      <circle r="92" stroke-width="3"/>
+      <circle r="92" stroke-width="16" stroke-dasharray="22 26" opacity="0.7"/>
+      <circle r="58" stroke-width="2"/>
+    </g>
+    <g transform="translate(1790 760) scale(0.62)">
+      <circle r="92" stroke-width="3"/>
+      <circle r="92" stroke-width="16" stroke-dasharray="22 26" opacity="0.7"/>
+      <circle r="58" stroke-width="2"/>
+    </g>
+  </g>
+
+  <!-- card suits around the edges -->
+  <g fill="#39FF14" font-family="Arial, 'Segoe UI Symbol', sans-serif" text-anchor="middle">
+    <text x="1340" y="150" font-size="70" opacity="0.10" transform="rotate(-14 1340 150)">&#9824;</text>
+    <text x="1840" y="560" font-size="90" opacity="0.09" transform="rotate(12 1840 560)">&#9829;</text>
+    <text x="1420" y="760" font-size="64" opacity="0.08" transform="rotate(-8 1420 760)">&#9830;</text>
+    <text x="1180" y="420" font-size="46" opacity="0.06">&#9827;</text>
+    <text x="90" y="160" font-size="54" opacity="0.07" transform="rotate(10 90 160)">&#9827;</text>
+    <text x="230" y="860" font-size="60" opacity="0.07" transform="rotate(-12 230 860)">&#9824;</text>
+  </g>
+
+  <!-- neon flowing waves along the bottom -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M-40 980 C 300 900, 620 1060, 980 960 S 1600 860, 1960 940" stroke="url(#wave)" stroke-width="10" filter="url(#blur6)" opacity="0.55"/>
+    <path d="M-40 980 C 300 900, 620 1060, 980 960 S 1600 860, 1960 940" stroke="url(#wave)" stroke-width="2.5"/>
+    <path d="M-40 1030 C 360 960, 700 1090, 1060 1010 S 1640 930, 1960 1000" stroke="url(#wave)" stroke-width="1.5" opacity="0.6"/>
+    <path d="M400 1090 C 760 1010, 1100 1080, 1440 1020 S 1800 980, 1960 1040" stroke="url(#wave)" stroke-width="1" opacity="0.4"/>
+    <!-- light trail in the top-right corner -->
+    <path d="M1250 -20 C 1500 120, 1700 60, 1960 220" stroke="url(#wave)" stroke-width="2" opacity="0.5"/>
+    <path d="M1250 -20 C 1500 120, 1700 60, 1960 220" stroke="url(#wave)" stroke-width="8" filter="url(#blur6)" opacity="0.3"/>
+  </g>
+
+  <!-- floating particles -->
+  <g fill="#39FF14" filter="url(#blur2)">
+    <circle cx="1210" cy="260" r="3" opacity="0.7"/>
+    <circle cx="1470" cy="430" r="2" opacity="0.6"/>
+    <circle cx="1530" cy="620" r="3.5" opacity="0.5"/>
+    <circle cx="1760" cy="380" r="2.5" opacity="0.7"/>
+    <circle cx="1880" cy="860" r="3" opacity="0.6"/>
+    <circle cx="1310" cy="880" r="2" opacity="0.5"/>
+    <circle cx="1100" cy="820" r="2.5" opacity="0.4"/>
+    <circle cx="760" cy="930" r="2" opacity="0.5"/>
+    <circle cx="420" cy="1000" r="3" opacity="0.4"/>
+    <circle cx="160" cy="700" r="2" opacity="0.4"/>
+    <circle cx="60" cy="380" r="2.5" opacity="0.35"/>
+    <circle cx="1640" cy="230" r="2" opacity="0.6"/>
+    <circle cx="1380" cy="560" r="1.5" opacity="0.6"/>
+    <circle cx="1690" cy="720" r="1.8" opacity="0.6"/>
+  </g>
+</svg>

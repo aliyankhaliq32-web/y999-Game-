@@ -2,9 +2,24 @@
    Footer
    ========================================================================== */
 .footer {
+  position: relative;
   margin-top: 40px;
   border-top: 1px solid var(--border);
   background: var(--bg-alt);
+  overflow: hidden;
+}
+
+.footer::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('../assets/images/casino-bg.svg') center bottom / cover no-repeat;
+  opacity: calc(var(--bg-art-opacity) * 0.8);
+  pointer-events: none;
+}
+
+.footer > .container {
+  position: relative;
 }
 
 .footer__grid {
