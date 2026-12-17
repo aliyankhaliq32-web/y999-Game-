@@ -34,7 +34,7 @@ export default function Footer() {
     <footer className="footer">
       <div className="container footer__grid">
         <div className="footer__brand">
-          <Logo />
+          <Logo size="lg" />
           <p>
             Y999 Game is a simple, mobile-friendly guide to online gaming categories, helpful game guides and
             responsible gaming tips.
