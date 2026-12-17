@@ -140,8 +140,33 @@
 }
 
 .hero__art {
+  position: relative;
   display: flex;
   justify-content: center;
+  align-items: center;
+  isolation: isolate;
+}
+
+/* Glowing neon ring behind the feature image */
+.hero__art::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  width: min(78%, 470px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 3px solid var(--green);
+  box-shadow: 0 0 24px 2px var(--green-border), inset 0 0 24px 2px var(--green-border);
+  background: radial-gradient(circle, var(--green-soft) 0%, transparent 70%);
+  opacity: 0.85;
+  animation: ring-pulse 5s ease-in-out infinite;
+}
+
+@keyframes ring-pulse {
+  50% {
+    opacity: 0.55;
+    transform: scale(1.03);
+  }
 }
 
 .hero__svg {
@@ -1475,7 +1500,14 @@
 
 .hero__img {
   width: 100%;
-  max-width: 600px;
+  max-width: 640px;
+  /* Frameless: the artwork fades softly into the hero background */
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 62%, transparent 98%);
+  mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 62%, transparent 98%);
+  animation: float 7s ease-in-out infinite;
 }
 
 .page-hero__img {
