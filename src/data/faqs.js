@@ -73,7 +73,7 @@ export const faqGroups = [
       {
         question: 'Does Y999 Game offer bonuses?',
         answer:
-          'This website does not offer any bonuses itself. We also do not list specific Y999 bonus amounts, because we only publish information we can verify. Always check bonus offers and their terms on the official platform. Our guide “Understanding Game Bonuses” explains how bonuses and wagering requirements generally work.',
+          'This website does not offer bonuses itself. Screenshots of the Y999 app (December 2026) show offers such as an invite-a-friend bonus of Rs600, an app download bonus of Rs100–999 and gift badges on registration. Our guide “Understanding Game Bonuses” lists them with screenshots. Offers can change, and their conditions are set by the app, so always read the full terms there first.',
       },
       {
         question: 'Does this website handle deposits or withdrawals?',

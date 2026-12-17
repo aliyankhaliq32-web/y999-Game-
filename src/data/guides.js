@@ -494,7 +494,7 @@ export const guides = [
     readTime: '6 min read',
     excerpt: 'Welcome offers, free spins, wagering requirements and fake bonus scams: how gaming bonuses generally work.',
     intro:
-      'Many online gaming platforms advertise bonuses and promotions. This guide explains the common types in general terms, what to check in the terms, and how to spot bonus offers that are too good to be true. We do not list specific Y999 bonus amounts, because we only publish information we can verify.',
+      'Many online gaming platforms advertise bonuses and promotions. This guide explains the common types in general terms, what to check in the terms, and how to spot bonus offers that are too good to be true. At the end you will find the offers currently shown inside the Y999 app.',
     sections: [
       {
         heading: 'Common types of bonuses',
@@ -521,6 +521,21 @@ export const guides = [
         body: 'A bonus is a marketing tool, not free money. Never deposit more than you planned just to unlock an offer, and do not let a bonus encourage you to play longer than you intended.',
       },
     ],
+    appGuide: {
+      title: 'Offers shown in the Y999 app',
+      images: [
+        { name: 'app-register-bonus', alt: 'Y999 app banner: invite a friend bonus Rs600, download the app bonus Rs100–999', wide: true },
+        { name: 'app-wallet-promo', alt: 'Y999 promo banners for NO Wallet deposits and exclusive perks up to Rs 99,999', wide: true },
+      ],
+      steps: [
+        'Invite a friend: the register screen advertises a bonus of Rs600.',
+        'Download the app: a bonus of Rs100–999.',
+        'Register: a “15–999” gift badge is shown next to the Register button.',
+        'Binding registration (for example NO Wallet): a “20–999” gift badge.',
+        'NO Wallet deposits: a promo banner advertises “Exclusive perks upon deposit, get Rs 99,999”. Amounts like this are usually the maximum possible, not what every player receives.',
+      ],
+      note: 'Based on screenshots of the Y999 app taken in December 2026. Screens, steps and offers can change at any time, so always check the app itself. The screenshots do not show wagering requirements or other conditions. Read the full terms in the app’s Promo section and User Agreement before accepting any offer. NO Wallet uses cryptocurrency, which can change in value quickly.',
+    },
     takeaways: [
       'Common bonuses include welcome, deposit match, free spins, cashback and loyalty rewards.',
       'Wagering requirements decide how hard a bonus is to use: always check them.',
@@ -580,7 +595,7 @@ export const guides = [
     readTime: '5 min read',
     excerpt: 'The usual steps to create a gaming account, plus how to protect your details from the very first day.',
     intro:
-      'Most online gaming platforms follow a similar sign-up process. This guide walks through the usual steps and the safety checks that matter most. We do not list platform-specific steps, buttons or payment methods because we only publish information we can verify. Always follow the instructions shown on the official platform.',
+      'Most online gaming platforms follow a similar sign-up process. This guide walks through the usual steps and the safety checks that matter most, followed by the exact steps shown in the Y999 app.',
     sections: [
       {
         heading: 'Step 1: Check you are allowed to play',
@@ -607,6 +622,19 @@ export const guides = [
         body: 'Before your first game, look in the account settings for responsible gaming tools such as deposit limits, session reminders or time-outs, and turn them on. It is much easier to set limits before you start playing.',
       },
     ],
+    appGuide: {
+      title: 'Registering in the Y999 app',
+      images: [{ name: 'app-register', alt: 'Y999 app register screen with phone number, password and 18+ agreement fields' }],
+      steps: [
+        'Open the Y999 app and tap Register at the top right. The register screen has two tabs: Register and Login.',
+        'Enter your phone number or email. For Pakistan the +92 country code is already selected.',
+        'Choose how to register: “Password registration” (you create a password) or “Code register” (you receive a one-time code).',
+        'For password registration, enter a password, check the strength bar, then enter the same password again.',
+        'Read the User Agreement, then tick “I am over 18 years old and have read and agreed to the User Agreement”.',
+        'Tap the green Register button. The app also offers “Binding registration” with NO Wallet, Google, Facebook or Telegram, plus Customer Service and Demo links below the button.',
+      ],
+      note: 'Based on screenshots of the Y999 app taken in December 2026. Screens, steps and offers can change at any time, so always check the app itself.',
+    },
     takeaways: [
       'Check the age rules and local laws before registering.',
       'Sign up only on the official website or app.',
@@ -623,7 +651,7 @@ export const guides = [
     readTime: '4 min read',
     excerpt: 'Safe login habits, what to do if you forget your password, and how to spot fake login pages.',
     intro:
-      'Logging in takes seconds, but it is also the moment scammers try hardest to steal accounts. These habits keep your login safe on any gaming platform. We do not list platform-specific steps, buttons or payment methods because we only publish information we can verify. Always follow the instructions shown on the official platform.',
+      'Logging in takes seconds, but it is also the moment scammers try hardest to steal accounts. These habits keep your login safe on any gaming platform, and the Y999 section below shows what to expect in the app.',
     sections: [
       {
         heading: 'Step 1: Use the official login page',
@@ -650,6 +678,18 @@ export const guides = [
         body: 'If you see logins, deposits or changes you did not make, change your password immediately, log out of all devices if that option exists, and contact the platform’s official support.',
       },
     ],
+    appGuide: {
+      title: 'Logging in and linking your phone in the Y999 app',
+      images: [{ name: 'app-link-phone', alt: 'Y999 app Linked Phone Number window with phone number and password fields' }],
+      steps: [
+        'Tap Login at the top right of the Y999 app, or open the Login tab on the register screen.',
+        'Enter your phone number or email and your password, then sign in.',
+        'Some features ask you to link a phone number first. A “Linked Phone Number” window appears asking for your +92 number and a password.',
+        'Tap “Link Now” to link your phone, “Let me think” to do it later, or “I already have another account” if you registered before.',
+        'Use the strength bar under the password field: aim for a long password that fills the bar, and never reuse a password from another site.',
+      ],
+      note: 'Based on screenshots of the Y999 app taken in December 2026. Screens, steps and offers can change at any time, so always check the app itself.',
+    },
     takeaways: [
       'Log in only through the official app or a typed address.',
       'Turn on two-step verification.',

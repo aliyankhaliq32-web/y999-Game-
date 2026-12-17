@@ -1,9 +1,10 @@
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, Clock, CheckCircle2, ShieldCheck } from 'lucide-react';
+import { ArrowLeft, Clock, CheckCircle2, ShieldCheck, Smartphone, Info } from 'lucide-react';
 import GuideCard from '../components/GuideCard';
 import { Thumb } from '../components/Illustrations';
 import usePageMeta from '../hooks/usePageMeta';
 import { getGuide, guides } from '../data/guides';
+import { img } from '../data/images';
 import NotFound from './NotFound';
 
 const toId = (text) => text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
@@ -60,6 +61,32 @@ export default function GuideArticle() {
               <p>{s.body}</p>
             </section>
           ))}
+
+          {guide.appGuide && (
+            <section className="app-guide" aria-labelledby="app-guide-title">
+              <h2 id="app-guide-title">
+                <Smartphone size={22} aria-hidden="true" /> {guide.appGuide.title}
+              </h2>
+              <div className={`app-guide__body ${guide.appGuide.images.some((i) => i.wide) ? 'app-guide__body--wide' : ''}`}>
+                <div className="app-guide__shots">
+                  {guide.appGuide.images.map((im) => (
+                    <figure key={im.name} className={im.wide ? 'app-shot app-shot--wide' : 'app-shot'}>
+                      <img src={img(im.name)} alt={im.alt} loading="lazy" decoding="async" />
+                    </figure>
+                  ))}
+                </div>
+                <ol className="app-guide__steps">
+                  {guide.appGuide.steps.map((step) => (
+                    <li key={step}>{step}</li>
+                  ))}
+                </ol>
+              </div>
+              <p className="app-guide__note">
+                <Info size={16} aria-hidden="true" />
+                <span>{guide.appGuide.note}</span>
+              </p>
+            </section>
+          )}
 
           <aside className="takeaways" aria-labelledby="takeaways-title">
             <h2 id="takeaways-title">Key takeaways</h2>

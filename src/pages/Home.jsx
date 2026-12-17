@@ -39,6 +39,7 @@ import usePageMeta from '../hooks/usePageMeta';
 import { categories } from '../data/games';
 import { guides } from '../data/guides';
 import { faqs } from '../data/faqs';
+import { img } from '../data/images';
 
 const STEPS = [
   {
@@ -60,6 +61,27 @@ const STEPS = [
     icon: ShieldCheck,
     title: 'Play responsibly',
     text: 'Set time and spending limits first, take breaks and keep gaming a fun part of a balanced life.',
+  },
+];
+
+const APP_SHOTS = [
+  {
+    name: 'app-home',
+    title: 'Home screen',
+    text: 'Login and Register at the top, a featured banner, and quick links to Hot, Mini Games, Slot, Cards and Fishing.',
+    alt: 'Y999 app home screen with banner and game category shortcuts',
+  },
+  {
+    name: 'app-slots',
+    title: 'Slot lobby',
+    text: 'Slot games grouped by provider, with arrows and an All button to browse each section.',
+    alt: 'Y999 app slot lobby showing slot game providers',
+  },
+  {
+    name: 'app-register',
+    title: 'Register screen',
+    text: 'Sign up with a +92 phone number or email, a password or one-time code, and an 18+ agreement.',
+    alt: 'Y999 app register screen with phone number and password fields',
   },
 ];
 
@@ -302,6 +324,43 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="section" aria-labelledby="app-title">
+        <div className="container">
+          <div className="app-showcase">
+            <div className="section__head">
+              <div>
+                <span className="eyebrow">
+                  <Smartphone size={14} aria-hidden="true" /> Real screenshots
+                </span>
+                <h2 id="app-title" className="section__title">
+                  Inside the Y999 app
+                </h2>
+                <p className="section__subtitle">
+                  A first look at the Y999 app, so you know what to expect before you sign up. Screenshots taken in
+                  December 2026; the app may look different after updates.
+                </p>
+              </div>
+              <Button to="/guide/how-to-register-an-account" variant="ghost">
+                How to register <ArrowRight size={16} aria-hidden="true" />
+              </Button>
+            </div>
+            <div className="app-showcase__grid">
+              {APP_SHOTS.map((s) => (
+                <figure key={s.name} className="app-showcase__item">
+                  <div className="phone-frame">
+                    <img src={img(s.name)} alt={s.alt} loading="lazy" decoding="async" />
+                  </div>
+                  <figcaption>
+                    <h3>{s.title}</h3>
+                    <p>{s.text}</p>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section className="section section--alt" aria-labelledby="spot-title">
         <div className="container">
           <div className="section__head">
@@ -478,9 +537,10 @@ export default function Home() {
           <div className="notice notice--spaced">
             <AlertTriangle size={18} aria-hidden="true" />
             <p>
-              <strong>Why no bonus amounts?</strong> We only publish information we can verify. Specific Y999 bonus
-              amounts and terms are not listed here. Always check current offers and their full terms on the official
-              platform.
+              <strong>Current Y999 offers:</strong> the offers shown inside the Y999 app, such as the Rs600 invite bonus
+              and the Rs100–999 app download bonus, are listed with screenshots in our{' '}
+              <Link to="/guide/understanding-game-bonuses">bonus guide</Link>. Always read the full terms in the app
+              before accepting any offer.
             </p>
           </div>
         </div>
