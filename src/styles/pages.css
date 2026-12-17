@@ -8,7 +8,7 @@
 }
 
 .section--alt {
-  background: #070c09;
+  background: var(--bg-alt);
   border-block: 1px solid var(--border);
 }
 
@@ -211,7 +211,7 @@
 .safety-item:hover,
 .info-card:hover {
   transform: translateY(-4px);
-  border-color: rgba(57, 255, 20, 0.55);
+  border-color: var(--green-border);
   box-shadow: var(--green-glow);
 }
 
@@ -580,7 +580,7 @@
 
 .accordion__item.is-open,
 .accordion__item:hover {
-  border-color: rgba(57, 255, 20, 0.55);
+  border-color: var(--green-border);
 }
 
 .accordion__heading {
@@ -759,7 +759,7 @@
 
 .field input::placeholder,
 .field textarea::placeholder {
-  color: #66736a;
+  color: var(--text-3);
 }
 
 .field input:focus,
@@ -770,14 +770,14 @@
 
 .field--error input,
 .field--error textarea {
-  border-color: #ff5c5c;
+  border-color: var(--danger);
 }
 
 .field__error {
   display: flex;
   align-items: center;
   gap: 6px;
-  color: #ff7b7b;
+  color: var(--danger);
   font-size: 0.85rem;
 }
 
@@ -937,7 +937,7 @@
 }
 
 .mini-list--warn svg {
-  color: #ffb547;
+  color: var(--warn);
 }
 
 /* Category explanations */
@@ -1252,7 +1252,7 @@
 }
 
 .icon-tile--warn {
-  color: #ffb547;
+  color: var(--warn);
 }
 
 .section__head--spaced {
@@ -1290,7 +1290,7 @@
 
 .spotlight__item:hover,
 .tip:hover {
-  border-color: rgba(57, 255, 20, 0.55);
+  border-color: var(--green-border);
 }
 
 .notice--spaced {
@@ -1444,7 +1444,7 @@
 .scam-list__item svg {
   flex-shrink: 0;
   margin-top: 2px;
-  color: #ffb547;
+  color: var(--warn);
 }
 
 .scam-list__item h3 {
@@ -1522,7 +1522,7 @@
 
 .account-step:hover {
   transform: translateY(-4px);
-  border-color: rgba(57, 255, 20, 0.55);
+  border-color: var(--green-border);
   box-shadow: var(--green-glow);
 }
 

@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
-import { Search, Menu, X, LogIn, UserPlus, Info } from 'lucide-react';
+import { Search, Menu, X, LogIn, UserPlus, Info, Sun, Moon } from 'lucide-react';
 import Logo from './Logo';
 import Button from './Button';
 import Modal from './Modal';
 import { NAV_LINKS } from '../data/site';
+import useTheme from '../hooks/useTheme';
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -12,6 +13,8 @@ export default function Header() {
   const [query, setQuery] = useState('');
   const [demoAction, setDemoAction] = useState(null); // 'Login' | 'Register' | null
   const [scrolled, setScrolled] = useState(false);
+  const { theme, toggle: toggleTheme } = useTheme();
+  const nextTheme = theme === 'dark' ? 'light' : 'dark';
   const searchRef = useRef(null);
   const location = useLocation();
   const navigate = useNavigate();
@@ -63,6 +66,15 @@ export default function Header() {
         </nav>
 
         <div className="header__actions">
+          <button
+            type="button"
+            className="icon-btn theme-toggle"
+            onClick={toggleTheme}
+            aria-label={`Switch to ${nextTheme} mode`}
+            title={`Switch to ${nextTheme} mode`}
+          >
+            {theme === 'dark' ? <Sun size={20} aria-hidden="true" /> : <Moon size={20} aria-hidden="true" />}
+          </button>
           <button
             type="button"
             className={`icon-btn ${searchOpen ? 'is-active' : ''}`}

@@ -9,6 +9,13 @@
   --white: #ffffff;
   --text-2: #bdbdbd;
   --border: #25352a;
+  --bg-alt: #070c09;
+  --text-3: #7c8a80;
+  --header-bg: rgba(5, 9, 7, 0.88);
+  --badge-bg: rgba(5, 9, 7, 0.85);
+  --green-border: rgba(57, 255, 20, 0.55);
+  --danger: #ff6b6b;
+  --warn: #ffb547;
 
   --green-soft: rgba(57, 255, 20, 0.12);
   --green-glow: 0 0 0 1px rgba(57, 255, 20, 0.35), 0 10px 30px -12px rgba(57, 255, 20, 0.35);
@@ -21,6 +28,28 @@
 
   --font: 'Inter', 'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  color-scheme: dark;
+}
+
+/* ---------- Light theme ---------- */
+[data-theme='light'] {
+  --bg: #f5f8f4;
+  --bg-alt: #ebf2e9;
+  --card: #ffffff;
+  --green: #128a00;
+  --green-dark: #e5f3df;
+  --white: #0b140e;
+  --text-2: #4a5a4f;
+  --text-3: #66756b;
+  --border: #d3e0d4;
+  --header-bg: rgba(245, 248, 244, 0.9);
+  --badge-bg: rgba(255, 255, 255, 0.92);
+  --green-soft: rgba(18, 138, 0, 0.1);
+  --green-border: rgba(18, 138, 0, 0.45);
+  --green-glow: 0 0 0 1px rgba(18, 138, 0, 0.28), 0 12px 30px -16px rgba(18, 138, 0, 0.4);
+  --danger: #c62828;
+  --warn: #a86200;
+  color-scheme: light;
 }
 
 *,
@@ -44,6 +73,7 @@ body {
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
+  transition: background-color 0.25s, color 0.25s;
 }
 
 #root {
@@ -263,6 +293,7 @@ ul {
 }
 
 .text-link {
+  color: var(--green);
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -304,7 +335,7 @@ ul {
 }
 
 .badge--demo {
-  background: rgba(5, 9, 7, 0.85);
+  background: var(--badge-bg);
   border: 1px solid var(--green);
   color: var(--green);
 }
