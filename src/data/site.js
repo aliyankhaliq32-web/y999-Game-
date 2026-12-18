@@ -27,19 +27,19 @@ export const NAV_LINKS = [
 
 /**
  * Author shown at the end of the homepage.
- * - photo: an image name in src/assets/images (e.g. 'author-shah-ak'), or '' for the placeholder.
+ * - photo: an image name in src/assets/images.
  * - socials: add real profile URLs; icons only appear for links that are filled in.
  */
 export const AUTHOR = {
-  firstName: 'Shah',
-  lastName: 'AK',
-  role: 'Gaming & App Guide Writer',
-  bio: 'Shah AK is a gaming content writer who creates simple, updated, and reliable guides about Y999 and other online gaming platforms. He shares app downloads, registration steps, features, and safe gaming tips for users in Pakistan.',
-  photo: 'author-shah-ak',
+  name: 'Ahsan Khan',
+  role: 'Gaming Content Writer',
+  designation: 'Gaming Content Writer & Reviewer',
+  bio: 'Ahsan Khan is a gaming content writer with experience in online game guides, app reviews, and gaming tutorials. He creates simple, accurate, and user-friendly content to help players understand gaming platforms and enjoy a better gaming experience.',
+  photo: 'author-ahsan-khan',
   socials: {
     youtube: '',
+    facebook: '',
     x: '',
     telegram: '',
-    website: '',
   },
 };

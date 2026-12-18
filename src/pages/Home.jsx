@@ -791,8 +791,6 @@ export default function Home() {
         </div>
       </section>
 
-      <AuthorBox />
-
       <section className="section section--tight download-cta-section" aria-labelledby="dl-title">
         <div className="container">
           <div className="download-cta">
@@ -817,6 +815,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <AuthorBox />
 
       <ScrollTopFab />
     </>

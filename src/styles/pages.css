@@ -1793,6 +1793,311 @@
   padding-top: 0;
 }
 
+/* ---------- Author card (expandable, end of homepage) ---------- */
+.author-section {
+  padding-top: 0;
+}
+
+.author-card {
+  --ac-page: #030805;
+  --ac-card: #061009;
+  --ac-accent: #39ff00;
+  --ac-accent-2: #1b9e16;
+  --ac-text: #ffffff;
+  --ac-muted: #a7b0a7;
+  --ac-on-accent: #030805;
+  --ac-speed: 0.45s;
+  overflow: hidden;
+  border: 1px solid var(--ac-accent-2);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(120deg, var(--ac-card), var(--ac-page));
+  color: var(--ac-text);
+  box-shadow: 0 0 26px -12px var(--ac-accent);
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+[data-theme='light'] .author-card {
+  --ac-page: #f1f8f0;
+  --ac-card: #ffffff;
+  --ac-accent: #128a00;
+  --ac-text: var(--white);
+  --ac-muted: var(--text-2);
+  --ac-on-accent: #ffffff;
+}
+
+.author-card:hover,
+.author-card[data-open='true'] {
+  border-color: var(--ac-accent);
+  box-shadow: 0 0 36px -12px var(--ac-accent);
+}
+
+/* Two folds swap: grid rows 0fr <-> 1fr animate to the real content height. */
+.author-card__fold {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+  transition: grid-template-rows var(--ac-speed) var(--ease), opacity 0.25s ease, visibility 0s linear var(--ac-speed);
+}
+
+.author-card[data-open='false'] .author-card__fold--compact,
+.author-card[data-open='true'] .author-card__fold--full {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+  transition: grid-template-rows var(--ac-speed) var(--ease), opacity 0.35s ease 0.1s, visibility 0s;
+}
+
+.author-card__clip {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.author-card__compact {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 24px;
+}
+
+.author-card__avatar {
+  flex-shrink: 0;
+  width: 84px;
+  height: 84px;
+  border: 2px solid var(--ac-accent);
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 12%;
+}
+
+.author-card__intro {
+  flex: 1;
+  min-width: 0;
+}
+
+.author-card__label {
+  color: var(--ac-muted);
+  font-size: 0.85rem;
+}
+
+.author-card__name {
+  font-size: 1.4rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.author-card__role {
+  color: var(--ac-accent);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.author-card__open {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 12px 22px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--ac-accent);
+  color: var(--ac-on-accent);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: box-shadow 0.2s;
+}
+
+.author-card__open:hover {
+  box-shadow: 0 0 22px -4px var(--ac-accent);
+}
+
+.author-card__open svg {
+  transition: transform 0.2s var(--ease);
+}
+
+.author-card__open:hover svg {
+  transform: translateX(3px);
+}
+
+.author-card button:focus-visible,
+.author-card a:focus-visible {
+  outline: 3px solid var(--ac-text);
+  outline-offset: -5px;
+}
+
+.author-card__full {
+  position: relative;
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  align-items: center;
+  gap: 40px;
+  padding: 36px;
+}
+
+.author-card__close {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--ac-accent);
+  border-radius: 50%;
+  background: var(--ac-card);
+  color: var(--ac-accent);
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.author-card__close:hover {
+  background: var(--ac-accent);
+  color: var(--ac-on-accent);
+}
+
+.author-card__photo {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 5 / 6;
+  border: 2px solid var(--ac-accent);
+  border-radius: 20px;
+  object-fit: cover;
+  box-shadow: 0 0 26px -8px var(--ac-accent);
+}
+
+.author-card__heading {
+  padding-right: 56px;
+  color: var(--ac-accent);
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.author-card__fullname {
+  margin-top: 6px;
+  font-size: clamp(1.9rem, 4vw, 2.7rem);
+  font-weight: 900;
+  line-height: 1.1;
+}
+
+.author-card__designation {
+  margin-top: 6px;
+  font-weight: 600;
+}
+
+.author-card__bio {
+  max-width: 64ch;
+  margin-top: 16px;
+  color: var(--ac-muted);
+  line-height: 1.7;
+}
+
+.author-card__achievements {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.author-card__achievements li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid var(--ac-accent-2);
+  border-radius: 14px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.author-card__achievements svg {
+  flex-shrink: 0;
+  color: var(--ac-accent);
+}
+
+.author-card__follow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  margin-top: 24px;
+  font-weight: 700;
+}
+
+.author-card__follow ul {
+  display: flex;
+  gap: 10px;
+}
+
+.author-card__follow a {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--ac-accent-2);
+  border-radius: 12px;
+  color: var(--ac-accent);
+  transition: border-color 0.2s;
+}
+
+.author-card__follow a:hover {
+  border-color: var(--ac-accent);
+}
+
+@media (max-width: 1000px) {
+  .author-card__full {
+    grid-template-columns: 220px 1fr;
+    gap: 28px;
+    padding: 28px;
+  }
+
+  .author-card__achievements {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .author-card__compact {
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 18px;
+  }
+
+  .author-card__avatar {
+    width: 68px;
+    height: 68px;
+  }
+
+  .author-card__open {
+    width: 100%;
+  }
+
+  .author-card__full {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    padding: 18px;
+  }
+
+  .author-card__close {
+    top: 30px;
+    right: 30px;
+  }
+
+  .author-card__heading {
+    padding-right: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .author-card,
+  .author-card * {
+    transition: none !important;
+  }
+}
+
 /* ---------- Floating back-to-top button ---------- */
 .scroll-fab {
   position: fixed;
