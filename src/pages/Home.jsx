@@ -310,8 +310,11 @@ const QUICK_LINKS = [
 
 // Each keyword links to the page that answers it.
 const KEYWORDS = [
-  { label: 'Y999 Game', to: '/about' },
+  { label: 'Y999', to: '/about' },
+  { label: 'Y9999', to: '/faq' },
+  { label: 'Y 999', to: '/faq' },
   { label: 'Y999 download', to: '/guide/how-to-download-safely' },
+  { label: 'Y999 Game', to: '/about' },
   { label: 'Y999 app', to: '/guide/mobile-gaming-guide' },
   { label: 'Y999 APK', to: '/guide/how-to-download-safely' },
   { label: 'Y999 login', to: '/guide/how-to-login-securely' },
@@ -325,8 +328,6 @@ const KEYWORDS = [
   { label: 'Y999 mini games', to: '/guide/mini-games-quick-guide' },
   { label: 'Y999 account security', to: '/guide/account-security-basics' },
   { label: 'Y999 guide', to: '/guide' },
-  { label: 'Y 999', to: '/faq' },
-  { label: 'Y9999', to: '/faq' },
 ];
 
 export default function Home() {
