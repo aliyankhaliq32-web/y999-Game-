@@ -1,8 +1,7 @@
-// Replace SITE_URL with the real production domain before deploying.
-// Also update public/sitemap.xml and public/robots.txt to the same domain.
+// If this domain changes, also update public/sitemap.xml and public/robots.txt.
 export const SITE = {
   name: 'Y999 Game',
-  url: 'https://www.your-domain.com',
+  url: 'https://y999gamz.pk',
   ogImage: '/og-image.jpg',
   description:
     'Y999 Game is a clean, mobile-friendly guide to online gaming categories, Y999 game guides and responsible gaming tips.',
