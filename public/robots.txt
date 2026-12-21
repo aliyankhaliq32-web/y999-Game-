@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://y999gamz.pk/sitemap.xml
+Sitemap: https://www.y999gamz.pk/sitemap.xml
