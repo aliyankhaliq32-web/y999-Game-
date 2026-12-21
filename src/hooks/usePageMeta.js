@@ -1,41 +1,29 @@
 import { useEffect } from 'react';
-import { SITE } from '../data/site';
+import { buildHead, serverHead } from '../seo/meta';
 
-function upsertMeta(attr, key, content) {
-  let el = document.head.querySelector(`meta[${attr}="${key}"]`);
+function upsert(selector, tag, attrs) {
+  let el = document.head.querySelector(selector);
   if (!el) {
-    el = document.createElement('meta');
-    el.setAttribute(attr, key);
+    el = document.createElement(tag);
     document.head.appendChild(el);
   }
-  el.setAttribute('content', content);
+  Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, v));
+  return el;
 }
 
-function upsertCanonical(href) {
-  let el = document.head.querySelector('link[rel="canonical"]');
-  if (!el) {
-    el = document.createElement('link');
-    el.setAttribute('rel', 'canonical');
-    document.head.appendChild(el);
-  }
-  el.setAttribute('href', href);
-}
+/** Sets a page's title, description, canonical URL, social tags and structured data. */
+export default function usePageMeta(options) {
+  const head = buildHead(options);
+  if (import.meta.env.SSR) serverHead.current ??= head;
+  const key = JSON.stringify(head);
 
-/** Sets a unique title, description, canonical URL and Open Graph tags per page. */
-export default function usePageMeta({ title, description, path = '/' }) {
   useEffect(() => {
-    const url = `${SITE.url}${path}`;
+    const { title, canonical, metas, jsonLd } = JSON.parse(key);
     document.title = title;
-    upsertMeta('name', 'description', description);
-    upsertMeta('property', 'og:title', title);
-    upsertMeta('property', 'og:description', description);
-    upsertMeta('property', 'og:url', url);
-    upsertMeta('property', 'og:type', 'website');
-    upsertMeta('property', 'og:site_name', SITE.name);
-    upsertMeta('property', 'og:image', `${SITE.url}${SITE.ogImage}`);
-    upsertMeta('name', 'twitter:card', 'summary_large_image');
-    upsertMeta('name', 'twitter:title', title);
-    upsertMeta('name', 'twitter:description', description);
-    upsertCanonical(url);
-  }, [title, description, path]);
+    metas.forEach(([attr, name, content]) => upsert(`meta[${attr}="${name}"]`, 'meta', { [attr]: name, content }));
+    if (canonical) upsert('link[rel="canonical"]', 'link', { rel: 'canonical', href: canonical });
+    else document.head.querySelector('link[rel="canonical"]')?.remove();
+    if (jsonLd) upsert('#page-schema', 'script', { type: 'application/ld+json', id: 'page-schema' }).textContent = jsonLd;
+    else document.getElementById('page-schema')?.remove();
+  }, [key]);
 }

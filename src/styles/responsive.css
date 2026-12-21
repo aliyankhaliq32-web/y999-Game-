@@ -68,7 +68,7 @@
   }
 
   .footer__grid {
-    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    grid-template-columns: repeat(4, 1fr);
     gap: 28px;
   }
 }
@@ -91,7 +91,8 @@
   }
 
   .hero__actions,
-  .hero__stats {
+  .hero__stats,
+  .page-hero .breadcrumbs ol {
     justify-content: center;
   }
 
@@ -158,7 +159,7 @@
   }
 
   .footer__grid {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
   }
 
   .footer__brand {

@@ -11,12 +11,15 @@ import { guides, guideTopics } from '../data/guides';
 const START_HERE = ['how-to-get-started', 'exploring-game-categories', 'responsible-gaming'];
 const ACCOUNT_GUIDES = ['how-to-download-safely', 'how-to-register-an-account', 'how-to-login-securely', 'how-to-deposit-safely'];
 
+const BREADCRUMBS = [{ name: 'Game Guide', path: '/guide' }];
+
 export default function Guide() {
   usePageMeta({
-    title: 'Y999 Game Guide – Tips, Slot Basics, Safety & Mobile Gaming',
+    title: 'Y999 Game Guide: Login, Register, Download & Tips',
     description:
-      'Read the Y999 Game Guide: getting started, slot, card, fishing and mini games explained, online gaming tips, mobile gaming, account security, scam warnings and a gaming glossary.',
+      'All Y999 Game guides in one place: app download, registration, login, deposits, bonuses, slot and card games explained, plus security and safety tips.',
     path: '/guide',
+    breadcrumbs: BREADCRUMBS,
   });
 
   const [topic, setTopic] = useState('All');
@@ -27,6 +30,7 @@ export default function Guide() {
   return (
     <>
       <PageHeader
+        breadcrumbs={BREADCRUMBS}
         eyebrow="Y999 Game Guide"
         title="Game Guide"
         subtitle="Clear, beginner-friendly articles that explain gaming categories, share practical tips and help you play smarter and safer."

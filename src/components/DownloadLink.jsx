@@ -14,7 +14,7 @@ export default function DownloadLink({ href = DOWNLOAD_URL, className, label, ch
     );
   }
   return (
-    <a href={href} className={className} aria-label={label} title={label} target="_blank" rel="noopener noreferrer">
+    <a href={href} className={className} aria-label={label} title={label} target="_blank" rel="sponsored nofollow noopener noreferrer">
       {children}
     </a>
   );

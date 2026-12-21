@@ -44,6 +44,8 @@ import { categories } from '../data/games';
 import { guides } from '../data/guides';
 import { faqs } from '../data/faqs';
 import { img } from '../data/images';
+import { SITE } from '../data/site';
+import { autoLink } from '../seo/autoLink';
 
 const STEPS = [
   {
@@ -261,10 +263,19 @@ const FEATURES = [
 
 export default function Home() {
   usePageMeta({
-    title: 'Y999 Game – Play, Explore, Enjoy | Online Gaming Guide',
+    title: 'Y999 Game – App Download, Login & Registration Guide',
     description:
-      'Welcome to Y999 Game. Explore Y999 slot games, mini games, card games and fishing game categories, read helpful guides and learn to play responsibly.',
+      'Y999 Game guide for Pakistan: learn to download the app safely, register, log in and deposit, explore slot, card and fishing games, and play responsibly.',
     path: '/',
+    schema: [
+      {
+        '@type': 'WebSite',
+        name: SITE.name,
+        url: `${SITE.url}/`,
+        description: SITE.description,
+        inLanguage: 'en',
+      },
+    ],
   });
 
   const popular = categories.filter((c) => c.featured);
@@ -287,13 +298,19 @@ export default function Home() {
               and short articles that explain how different game types work.
             </p>
             <p>
-              Browse popular categories such as Y999 slot games, Y999 mini games, card games and fishing games, then
-              read practical guides on getting started, mobile gaming and account security. Every page is designed
+              Browse popular categories such as Y999{' '}
+              <Link to="/guide/understanding-slot-games" className="inline-link">slot games</Link>, Y999{' '}
+              <Link to="/guide/mini-games-quick-guide" className="inline-link">mini games</Link>,{' '}
+              <Link to="/guide/card-games-explained" className="inline-link">card games</Link> and{' '}
+              <Link to="/guide/fishing-games-explained" className="inline-link">fishing games</Link>, then read practical
+              guides on <Link to="/guide/how-to-get-started" className="inline-link">getting started</Link>,{' '}
+              <Link to="/guide/mobile-gaming-guide" className="inline-link">mobile gaming</Link> and{' '}
+              <Link to="/guide/account-security-basics" className="inline-link">account security</Link>. Every page is designed
               to load quickly and look great on phones, tablets and desktops.
             </p>
             <p>
-              Most importantly, we believe gaming should always be entertainment. That is why responsible gaming
-              tips are part of every section of the site, not hidden away at the bottom.
+              Most importantly, we believe gaming should always be entertainment. That is why{' '}
+              <Link to="/safety" className="inline-link">responsible gaming</Link> tips are part of every section of the site, not hidden away at the bottom.
             </p>
           </div>
           <ul className="check-list" aria-label="What you get">
@@ -825,6 +842,7 @@ export default function Home() {
 
 function MiniAccordion({ items }) {
   const [open, setOpen] = useState(0);
+  const answers = autoLink(items.map((item) => item.answer), { self: '/' });
   return (
     <div className="accordion">
       {items.map((item, i) => {
@@ -851,7 +869,7 @@ function MiniAccordion({ items }) {
               className="accordion__panel"
               hidden={!isOpen}
             >
-              <p>{item.answer}</p>
+              <p>{answers[i]}</p>
             </div>
           </div>
         );

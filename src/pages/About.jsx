@@ -1,5 +1,6 @@
 import { Target, LayoutGrid, MousePointerClick, Smartphone, CheckCircle2, Eye, Scale, ShieldCheck, Zap } from 'lucide-react';
 import PageHeader from '../components/PageHeader';
+import { Link } from 'react-router-dom';
 import Button from '../components/Button';
 import { ArtImage } from '../components/Illustrations';
 import usePageMeta from '../hooks/usePageMeta';
@@ -37,17 +38,21 @@ const PROCESS = [
   { title: 'Keep it updated', text: 'Guides are reviewed and improved over time as gaming and online safety advice evolves.' },
 ];
 
+const BREADCRUMBS = [{ name: 'About Us', path: '/about' }];
+
 export default function About() {
   usePageMeta({
-    title: 'About Y999 Game – Our Purpose & Online Gaming Platform Guide',
+    title: 'About Y999 Game: Our Purpose and How We Write Guides',
     description:
-      'Learn about Y999 Game: our purpose, the gaming categories we cover, our focus on user experience and mobile accessibility, and our commitment to responsible gaming.',
+      'Learn what Y999 Game is, which gaming categories we cover, how our guides are written and checked, and why responsible gaming comes first on this site.',
     path: '/about',
+    breadcrumbs: BREADCRUMBS,
   });
 
   return (
     <>
       <PageHeader
+        breadcrumbs={BREADCRUMBS}
         eyebrow="Who we are"
         title="About Y999 Game"
         subtitle="Y999 Game is a modern, easy-to-use guide to online gaming entertainment, built to help players explore categories, learn the basics and play responsibly."
@@ -193,6 +198,11 @@ export default function About() {
               </li>
             ))}
           </ul>
+          <p className="tag-list__more">
+            Not sure which one suits you? <Link to="/guide/exploring-game-categories" className="inline-link">Compare all game categories</Link>,
+            look up a word in the <Link to="/guide/gaming-terms-glossary" className="inline-link">gaming terms glossary</Link> or
+            start with our <Link to="/guide/how-to-get-started" className="inline-link">beginner guide to Y999 Game</Link>.
+          </p>
         </div>
       </section>
 

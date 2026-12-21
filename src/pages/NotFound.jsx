@@ -7,6 +7,7 @@ export default function NotFound() {
     title: 'Page not found – Y999 Game',
     description: 'The page you are looking for does not exist on Y999 Game.',
     path: '/404',
+    noindex: true,
   });
 
   return (
@@ -19,6 +20,9 @@ export default function NotFound() {
           <Button to="/">Go Home</Button>
           <Button to="/games" variant="outline">
             Explore Games
+          </Button>
+          <Button to="/guide" variant="outline">
+            Read Guides
           </Button>
         </div>
       </div>

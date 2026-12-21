@@ -4,6 +4,7 @@ import PageHeader from '../components/PageHeader';
 import Button from '../components/Button';
 import { ArtImage } from '../components/Illustrations';
 import usePageMeta from '../hooks/usePageMeta';
+import { autoLink } from '../seo/autoLink';
 
 const TIPS = [
   {
@@ -69,17 +70,23 @@ const TOOLS = [
   },
 ];
 
+const TIP_TEXTS = autoLink(TIPS.map((t) => t.text), { self: '/safety' });
+
+const BREADCRUMBS = [{ name: 'Responsible Gaming', path: '/safety' }];
+
 export default function Safety() {
   usePageMeta({
-    title: 'Responsible Gaming – Y999 Game Safety Tips',
+    title: 'Responsible Gaming: Limits & Safety Tips | Y999 Game',
     description:
-      'Responsible gaming at Y999 Game: set limits, play for entertainment, protect your information, understand platform rules and avoid unofficial downloads.',
+      'Responsible gaming made simple: set time and spending limits, spot the warning signs early, protect your information and use tools that keep you in control.',
     path: '/safety',
+    breadcrumbs: BREADCRUMBS,
   });
 
   return (
     <>
       <PageHeader
+        breadcrumbs={BREADCRUMBS}
         eyebrow="Safety first"
         title="Responsible Gaming"
         subtitle="Online gaming should always be safe, balanced and enjoyable. These simple habits help you stay in control."
@@ -107,7 +114,7 @@ export default function Safety() {
             </p>
           </div>
           <div className="safety-list">
-            {TIPS.map(({ icon: Icon, title, text }, i) => (
+            {TIPS.map(({ icon: Icon, title }, i) => (
               <article key={title} className="card safety-item">
                 <span className="icon-tile" aria-hidden="true">
                   <Icon size={24} />
@@ -115,7 +122,7 @@ export default function Safety() {
                 <div>
                   <span className="safety-item__num">0{i + 1}</span>
                   <h2 className="safety-item__title">{title}</h2>
-                  <p className="card__text">{text}</p>
+                  <p className="card__text">{TIP_TEXTS[i]}</p>
                 </div>
               </article>
             ))}
@@ -187,8 +194,11 @@ export default function Safety() {
               difference between games played for fun and gambling.
             </p>
             <p>
-              Want to learn more? Read our guides on <Link to="/guide/account-security-basics">account security</Link>{' '}
-              and <Link to="/guide/spotting-scams-and-fake-apps">spotting scams and fake apps</Link>.
+              Want to learn more? Read our guides on <Link to="/guide/responsible-gaming">responsible gaming habits</Link>,{' '}
+              <Link to="/guide/online-gaming-tips">online gaming tips</Link>,{' '}
+              <Link to="/guide/how-to-deposit-safely">safe deposits</Link>,{' '}
+              <Link to="/guide/account-security-basics">account security</Link> and{' '}
+              <Link to="/guide/spotting-scams-and-fake-apps">spotting scams and fake apps</Link>.
             </p>
           </section>
 

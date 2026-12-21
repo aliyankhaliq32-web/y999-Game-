@@ -1,5 +1,5 @@
 import { useCallback, useMemo, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { Search, X, Info, SearchX, Check } from 'lucide-react';
 import PageHeader from '../components/PageHeader';
 import GameCard from '../components/GameCard';
@@ -9,12 +9,23 @@ import { Thumb, ArtImage } from '../components/Illustrations';
 import usePageMeta from '../hooks/usePageMeta';
 import { categories, games, getCategory } from '../data/games';
 
+const COMPARE_GUIDE = { slug: 'exploring-game-categories', label: 'Compare all game categories' };
+const CATEGORY_GUIDES = {
+  slot: { slug: 'understanding-slot-games', label: 'How slot games work' },
+  mini: { slug: 'mini-games-quick-guide', label: 'Mini games quick guide' },
+  card: { slug: 'card-games-explained', label: 'Card games explained' },
+  fishing: { slug: 'fishing-games-explained', label: 'Fishing games explained' },
+};
+
+const BREADCRUMBS = [{ name: 'All Games', path: '/games' }];
+
 export default function Games() {
   usePageMeta({
-    title: 'All Games – Y999 Game Categories | Slot, Mini, Card & More',
+    title: 'Y999 Games: Slot, Card, Fishing & Mini Categories',
     description:
-      'Browse all Y999 Game categories: hot games, Y999 slot games, Y999 mini games, card, fishing, arcade, adventure and puzzle games. Search and filter instantly.',
+      'Explore Y999 game categories: hot, slot, mini, card, fishing, arcade, adventure and puzzle games. Search, filter and see what each type is best for.',
     path: '/games',
+    breadcrumbs: BREADCRUMBS,
   });
 
   const [params, setParams] = useSearchParams();
@@ -48,6 +59,7 @@ export default function Games() {
   return (
     <>
       <PageHeader
+        breadcrumbs={BREADCRUMBS}
         eyebrow="Y999 Gaming"
         title="All Games"
         subtitle="Discover Different Gaming Categories at Y999."
@@ -179,6 +191,9 @@ export default function Games() {
                     </li>
                   ))}
                 </ul>
+                <Link to={`/guide/${(CATEGORY_GUIDES[c.id] ?? COMPARE_GUIDE).slug}`} className="inline-link explain-item__guide">
+                  {(CATEGORY_GUIDES[c.id] ?? COMPARE_GUIDE).label}
+                </Link>
                 <button
                   type="button"
                   className="text-link explain-item__link"

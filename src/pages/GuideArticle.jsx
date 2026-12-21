@@ -1,9 +1,13 @@
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, Clock, CheckCircle2, ShieldCheck, Smartphone, Info } from 'lucide-react';
+import { Clock, CheckCircle2, ShieldCheck, Smartphone, Info } from 'lucide-react';
+import Breadcrumbs from '../components/Breadcrumbs';
 import GuideCard from '../components/GuideCard';
 import { Thumb } from '../components/Illustrations';
 import usePageMeta from '../hooks/usePageMeta';
-import { getGuide, guides } from '../data/guides';
+import { getGuide } from '../data/guides';
+import { guideSeo } from '../data/guideSeo';
+import { SITE } from '../data/site';
+import { autoLink } from '../seo/autoLink';
 import { img } from '../data/images';
 import NotFound from './NotFound';
 
@@ -13,25 +17,54 @@ export default function GuideArticle() {
   const { slug } = useParams();
   const guide = getGuide(slug);
 
-  usePageMeta({
-    title: guide ? `${guide.title} – Y999 Game Guide` : 'Guide not found – Y999 Game',
-    description: guide ? guide.excerpt : 'The guide you are looking for could not be found.',
-    path: `/guide/${slug}`,
-  });
+  const path = `/guide/${slug}`;
+  const seo = guideSeo[slug];
+  const breadcrumbs = guide && [
+    { name: 'Game Guide', path: '/guide' },
+    { name: guide.title, path },
+  ];
+
+  usePageMeta(
+    guide
+      ? {
+          title: seo.title,
+          description: seo.description,
+          path,
+          type: 'article',
+          image: img(guide.image),
+          breadcrumbs,
+          schema: [
+            {
+              '@type': 'Article',
+              headline: guide.title,
+              description: seo.description,
+              image: `${SITE.url}${img(guide.image)}`,
+              mainEntityOfPage: `${SITE.url}${path}`,
+              articleSection: guide.topic,
+              inLanguage: 'en',
+              author: { '@type': 'Organization', name: SITE.name, url: `${SITE.url}/` },
+              publisher: { '@type': 'Organization', name: SITE.name, url: `${SITE.url}/` },
+            },
+          ],
+        }
+      : {
+          title: 'Guide not found – Y999 Game',
+          description: 'The guide you are looking for could not be found.',
+          path,
+          noindex: true,
+        }
+  );
 
   if (!guide) return <NotFound />;
 
-  const sameTopic = guides.filter((g) => g.slug !== slug && g.topic === guide.topic);
-  const others = guides.filter((g) => g.slug !== slug && g.topic !== guide.topic);
-  const related = [...sameTopic, ...others].slice(0, 3);
+  const related = seo.related.map(getGuide);
+  const [intro, ...bodies] = autoLink([guide.intro, ...guide.sections.map((s) => s.body)], { self: path });
 
   return (
     <>
       <article className="section article">
         <div className="container container--narrow">
-          <Link to="/guide" className="text-link back-link">
-            <ArrowLeft size={16} aria-hidden="true" /> Back to Game Guide
-          </Link>
+          <Breadcrumbs items={breadcrumbs} />
           <header className="article__header">
             <Thumb icon={guide.icon} image={guide.image} label={`${guide.title} illustration`} />
             <div>
@@ -40,7 +73,7 @@ export default function GuideArticle() {
                 <Clock size={14} aria-hidden="true" /> {guide.readTime}
               </span>
               <h1 className="article__title">{guide.title}</h1>
-              <p className="article__lead">{guide.intro}</p>
+              <p className="article__lead">{intro}</p>
             </div>
           </header>
 
@@ -55,10 +88,10 @@ export default function GuideArticle() {
             </ol>
           </nav>
 
-          {guide.sections.map((s) => (
+          {guide.sections.map((s, i) => (
             <section key={s.heading} id={toId(s.heading)} className="article__section">
               <h2>{s.heading}</h2>
-              <p>{s.body}</p>
+              <p>{bodies[i]}</p>
             </section>
           ))}
 
@@ -112,7 +145,7 @@ export default function GuideArticle() {
       <section className="section section--alt" aria-labelledby="related-title">
         <div className="container">
           <h2 id="related-title" className="section__title">
-            More Guides
+            Related guides
           </h2>
           <div className="grid grid--3">
             {related.map((g, i) => (

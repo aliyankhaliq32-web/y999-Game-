@@ -20,6 +20,16 @@ const COLUMNS = [
     ],
   },
   {
+    title: 'Popular Guides',
+    links: [
+      { to: '/guide/how-to-download-safely', label: 'App Download Guide' },
+      { to: '/guide/how-to-register-an-account', label: 'How to Register' },
+      { to: '/guide/how-to-login-securely', label: 'How to Log In' },
+      { to: '/guide/how-to-deposit-safely', label: 'How to Deposit Safely' },
+      { to: '/guide/understanding-game-bonuses', label: 'Bonuses Explained' },
+    ],
+  },
+  {
     title: 'Legal',
     links: [
       { to: '/privacy', label: 'Privacy Policy' },

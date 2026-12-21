@@ -4,14 +4,31 @@ import PageHeader from '../components/PageHeader';
 import { ArtImage } from '../components/Illustrations';
 import Button from '../components/Button';
 import usePageMeta from '../hooks/usePageMeta';
-import { faqGroups } from '../data/faqs';
+import { faqGroups, faqs } from '../data/faqs';
+import { autoLink } from '../seo/autoLink';
+
+const linked = autoLink(faqs.map((f) => f.answer), { self: '/faq', max: 14 });
+const ANSWERS = new Map(faqs.map((f, i) => [f.question, linked[i]]));
+
+const BREADCRUMBS = [{ name: 'FAQ', path: '/faq' }];
 
 export default function FAQ() {
   usePageMeta({
-    title: 'FAQ – Frequently Asked Questions | Y999 Game',
+    title: 'Y999 Game FAQ: Registration, Bonus, App & Safety',
     description:
-      'Answers to common questions about Y999 Game: game categories, demo entries, mobile access, registration, payments, scams, privacy, support and responsible gaming.',
+      'Answers to common Y999 Game questions about game categories, mobile access, registration, bonuses, payments, scams, privacy and responsible gaming.',
     path: '/faq',
+    breadcrumbs: BREADCRUMBS,
+    schema: [
+      {
+        '@type': 'FAQPage',
+        mainEntity: faqs.map((f) => ({
+          '@type': 'Question',
+          name: f.question,
+          acceptedAnswer: { '@type': 'Answer', text: f.answer },
+        })),
+      },
+    ],
   });
 
   const [openId, setOpenId] = useState('0-0');
@@ -20,6 +37,7 @@ export default function FAQ() {
   return (
     <>
       <PageHeader
+        breadcrumbs={BREADCRUMBS}
         eyebrow="Help centre"
         title="Frequently Asked Questions"
         subtitle="Quick answers about this website, how to explore Y999 gaming categories, staying safe online and playing responsibly."
@@ -81,7 +99,7 @@ export default function FAQ() {
                           className="accordion__panel"
                           hidden={!isOpen}
                         >
-                          <p>{item.answer}</p>
+                          <p>{ANSWERS.get(item.question)}</p>
                         </div>
                       </div>
                     );

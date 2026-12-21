@@ -24,12 +24,15 @@ function validate(values) {
   return errors;
 }
 
+const BREADCRUMBS = [{ name: 'Contact Us', path: '/contact' }];
+
 export default function Contact() {
   usePageMeta({
-    title: 'Contact Us – Y999 Game',
+    title: 'Contact Y999 Game: Questions About Our Guides',
     description:
-      'Contact Y999 Game with questions about our gaming categories, game guides or responsible gaming information.',
+      'Contact Y999 Game with questions about our gaming categories, guides or responsible gaming information, and see which guide may already have your answer.',
     path: '/contact',
+    breadcrumbs: BREADCRUMBS,
   });
 
   const [values, setValues] = useState(EMPTY);
@@ -102,6 +105,7 @@ export default function Contact() {
   return (
     <>
       <PageHeader
+        breadcrumbs={BREADCRUMBS}
         eyebrow="Get in touch"
         title="Contact Us"
         subtitle="Have a question about Y999 Game, our guides or responsible gaming? Fill in the form below."

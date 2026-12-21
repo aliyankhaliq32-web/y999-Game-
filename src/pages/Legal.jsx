@@ -6,7 +6,7 @@ const CONTENT = {
   privacy: {
     path: '/privacy',
     title: 'Privacy Policy',
-    meta: 'Privacy Policy for the Y999 Game website: what information is collected and how it is used.',
+    meta: 'Read the Y999 Game Privacy Policy: what this website does and does not collect, how the contact form works, cookies, and links to other websites.',
     sections: [
       {
         h: 'Information we collect',
@@ -29,7 +29,7 @@ const CONTENT = {
   terms: {
     path: '/terms',
     title: 'Terms & Conditions',
-    meta: 'Terms and Conditions for using the Y999 Game website.',
+    meta: 'Terms and Conditions for using the Y999 Game website: 18+ use, demo content, external links to the Y999 site, local laws and responsible gaming.',
     sections: [
       {
         h: 'Use of this website',
@@ -57,11 +57,12 @@ const CONTENT = {
 
 export default function Legal({ type }) {
   const page = CONTENT[type];
-  usePageMeta({ title: `${page.title} – Y999 Game`, description: page.meta, path: page.path });
+  const breadcrumbs = [{ name: page.title, path: page.path }];
+  usePageMeta({ title: `${page.title} | Y999 Game Guide`, description: page.meta, path: page.path, breadcrumbs });
 
   return (
     <>
-      <PageHeader eyebrow="Legal" title={page.title} subtitle="Last updated: December 2026" />
+      <PageHeader breadcrumbs={breadcrumbs} eyebrow="Legal" title={page.title} subtitle="Last updated: December 2026" />
       <section className="section section--top-tight">
         <div className="container container--narrow article">
           {page.sections.map((s) => (

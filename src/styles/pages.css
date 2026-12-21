@@ -521,10 +521,6 @@
 }
 
 /* ---------- Guide article ---------- */
-.article .back-link {
-  margin-bottom: 28px;
-}
-
 .article__header {
   display: grid;
   grid-template-columns: 220px 1fr;
@@ -2144,4 +2140,64 @@
     width: 54px;
     height: 54px;
   }
+}
+
+/* ---------- Internal links and breadcrumbs ---------- */
+.inline-link {
+  color: var(--green);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.inline-link:hover {
+  text-decoration-thickness: 2px;
+}
+
+.explain-item__guide {
+  display: block;
+  width: fit-content;
+  margin-top: 14px;
+}
+
+.guide-card .card__title a {
+  color: inherit;
+}
+
+.guide-card .card__title a:hover {
+  color: var(--green);
+}
+
+.breadcrumbs {
+  margin-bottom: 20px;
+  color: var(--text-3);
+  font-size: 0.88rem;
+}
+
+.breadcrumbs ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.breadcrumbs ol,
+.breadcrumbs li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.breadcrumbs a {
+  color: var(--text-2);
+}
+
+.breadcrumbs a:hover {
+  color: var(--green);
+}
+
+.tag-list__more {
+  margin-top: 24px;
+  color: var(--text-2);
 }

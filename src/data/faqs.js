@@ -13,7 +13,7 @@ export const faqGroups = [
       {
         question: 'Is this website free to use?',
         answer:
-          'Yes. Every page, guide and article on this website is free to read. There is nothing to buy, download or sign up for.',
+          'Yes. Every page, guide and article on this website is free to read. You do not need to pay, download anything or sign up to read it.',
       },
       {
         question: 'Who is this website for?',
@@ -23,7 +23,7 @@ export const faqGroups = [
       {
         question: 'Is this an official app or download page?',
         answer:
-          'No. This website does not offer any app or APK download. Be careful with any website or message that asks you to install files from unknown links.',
+          'No. This website is a guide and does not host any app or APK files. The Download buttons open the external Y999 site in a new tab. Before you install anything, read our safety steps for APK files and never use links sent by strangers.',
       },
     ],
   },
