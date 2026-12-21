@@ -61,7 +61,7 @@ export default function Games() {
       <PageHeader
         breadcrumbs={BREADCRUMBS}
         eyebrow="Y999 Gaming"
-        title="All Games"
+        title="All Y999 Games"
         subtitle="Discover Different Gaming Categories at Y999."
         art={
           <ArtImage

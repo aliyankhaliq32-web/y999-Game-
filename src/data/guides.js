@@ -546,13 +546,13 @@ export const guides = [
   {
     slug: 'how-to-download-safely',
     image: 'guide-download',
-    title: 'How to Download a Gaming App Safely',
+    title: 'Y999 App Download: How to Install It Safely',
     icon: Download,
     topic: 'Account',
     readTime: '5 min read',
     excerpt: 'Step by step: how to find the official app, check it is genuine and avoid fake APK downloads.',
     intro:
-      'Fake gaming apps are one of the most common ways people lose accounts and money. Follow these steps before you download any gaming app, including any app that uses the Y999 name. We do not list platform-specific steps, buttons or payment methods because we only publish information we can verify. Always follow the instructions shown on the official platform.',
+      'Planning a Y999 app download? Fake gaming apps are one of the most common ways people lose accounts and money, so follow these steps before you install the Y999 APK or any other gaming app on your phone. We do not list platform-specific steps, buttons or payment methods because we only publish information we can verify. Always follow the instructions shown on the official platform.',
     sections: [
       {
         heading: 'Step 1: Start from the official source',
@@ -589,13 +589,13 @@ export const guides = [
   {
     slug: 'how-to-register-an-account',
     image: 'guide-register',
-    title: 'How to Register an Account Safely',
+    title: 'Y999 Register: How to Create an Account Safely',
     icon: UserPlus,
     topic: 'Account',
     readTime: '5 min read',
     excerpt: 'The usual steps to create a gaming account, plus how to protect your details from the very first day.',
     intro:
-      'Most online gaming platforms follow a similar sign-up process. This guide walks through the usual steps and the safety checks that matter most, followed by the exact steps shown in the Y999 app.',
+      'Creating a Y999 account takes only a few minutes, and most online gaming platforms follow a similar sign-up process. This guide walks through the usual steps and the safety checks that matter most, followed by the exact steps shown in the Y999 app.',
     sections: [
       {
         heading: 'Step 1: Check you are allowed to play',
@@ -645,13 +645,13 @@ export const guides = [
   {
     slug: 'how-to-login-securely',
     image: 'guide-login',
-    title: 'How to Log In Securely',
+    title: 'Y999 Login: How to Log In Securely',
     icon: LogIn,
     topic: 'Account',
     readTime: '4 min read',
     excerpt: 'Safe login habits, what to do if you forget your password, and how to spot fake login pages.',
     intro:
-      'Logging in takes seconds, but it is also the moment scammers try hardest to steal accounts. These habits keep your login safe on any gaming platform, and the Y999 section below shows what to expect in the app.',
+      'A Y999 login takes seconds, but it is also the moment scammers try hardest to steal accounts. These habits keep your login safe on any gaming platform, and the Y999 section below shows what to expect in the app.',
     sections: [
       {
         heading: 'Step 1: Use the official login page',
@@ -706,7 +706,7 @@ export const guides = [
     readTime: '6 min read',
     excerpt: 'How deposits usually work on gaming platforms, the checks to make first, and the payment scams to avoid.',
     intro:
-      'Adding money to a gaming account is where mistakes and scams cost the most. This guide explains how deposits usually work and how to protect yourself. Payment methods, minimum amounts and fees differ between platforms and can change. We do not list platform-specific steps, buttons or payment methods because we only publish information we can verify. Always follow the instructions shown on the official platform.',
+      'Adding money to a gaming account, on Y999 or anywhere else, is where mistakes and scams cost the most. This guide explains how deposits usually work and how to protect yourself. Payment methods, minimum amounts and fees differ between platforms and can change. We do not list platform-specific steps, buttons or payment methods because we only publish information we can verify. Always follow the instructions shown on the official platform.',
     sections: [
       {
         heading: 'Step 1: Decide your limit first',

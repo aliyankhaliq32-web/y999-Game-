@@ -309,6 +309,14 @@ export default function Home() {
               to load quickly and look great on phones, tablets and desktops.
             </p>
             <p>
+              New players in Pakistan can start with our step-by-step guides to the{' '}
+              <Link to="/guide/how-to-download-safely" className="inline-link">Y999 app download</Link>, how to{' '}
+              <Link to="/guide/how-to-register-an-account" className="inline-link">register a Y999 account</Link>, a secure{' '}
+              <Link to="/guide/how-to-login-securely" className="inline-link">Y999 login</Link> and{' '}
+              <Link to="/guide/how-to-deposit-safely" className="inline-link">safe deposits</Link>. Check the age rules and
+              local laws where you live before you play.
+            </p>
+            <p>
               Most importantly, we believe gaming should always be entertainment. That is why{' '}
               <Link to="/safety" className="inline-link">responsible gaming</Link> tips are part of every section of the site, not hidden away at the bottom.
             </p>
