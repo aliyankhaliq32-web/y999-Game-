@@ -30,6 +30,8 @@ import {
   ShieldAlert,
   Sparkles,
   CalendarDays,
+  LogIn,
+  UserPlus,
   Download,
 } from 'lucide-react';
 import Hero from '../components/Hero';
@@ -261,6 +263,51 @@ const FEATURES = [
   },
 ];
 
+const QUICK_LINKS = [
+  {
+    icon: Download,
+    title: 'Y999 Download',
+    text: 'Follow six quick checks before a Y999 app download, from the web address to the permissions the app asks for.',
+    to: '/guide/how-to-download-safely',
+    link: 'Y999 download guide',
+  },
+  {
+    icon: Smartphone,
+    title: 'Y999 APK for Android',
+    text: 'Installing a Y999 APK on Android? Learn how fake files spread, which warning signs to look for and what to do if something feels wrong.',
+    to: '/guide/spotting-scams-and-fake-apps',
+    link: 'Spot fake APK files',
+  },
+  {
+    icon: LogIn,
+    title: 'Y999 Login',
+    text: 'See how to log in to Y999 securely, what to do about a forgotten password and how to keep your codes private.',
+    to: '/guide/how-to-login-securely',
+    link: 'Y999 login guide',
+  },
+  {
+    icon: UserPlus,
+    title: 'Y999 Register',
+    text: 'Create a Y999 account step by step, with screenshots of the sign-up screen and tips for a strong password.',
+    to: '/guide/how-to-register-an-account',
+    link: 'Y999 register guide',
+  },
+  {
+    icon: Gift,
+    title: 'Y999 Bonus',
+    text: 'Look at the offers shown in the Y999 app and understand wagering rules before you accept any bonus.',
+    to: '/guide/understanding-game-bonuses',
+    link: 'Y999 bonus guide',
+  },
+  {
+    icon: Joystick,
+    title: 'Y999 Games',
+    text: 'Compare slot, card, fishing, mini and arcade games, and find out which type suits the way you like to play.',
+    to: '/games',
+    link: 'Browse Y999 games',
+  },
+];
+
 export default function Home() {
   usePageMeta({
     title: 'Y999 Game – App Download, Login & Registration Guide',
@@ -331,7 +378,40 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section" aria-labelledby="popular-title">
+      <section className="section" aria-labelledby="quick-title">
+        <div className="container">
+          <div className="section__head">
+            <div>
+              <span className="eyebrow">Quick links</span>
+              <h2 id="quick-title" className="section__title">
+                Y999 download, login and register
+              </h2>
+              <p className="section__subtitle">The main Y999 topics in one place, with a simple guide to each for players in Pakistan.</p>
+            </div>
+          </div>
+          <div className="grid grid--3">
+            {QUICK_LINKS.map(({ icon: Icon, title, text, to, link }) => (
+              <article key={title} className="card feature-card">
+                <span className="icon-tile" aria-hidden="true">
+                  <Icon size={24} />
+                </span>
+                <h3 className="card__title">{title}</h3>
+                <p className="card__text">{text}</p>
+                <Link to={to} className="text-link quick-link">
+                  {link} <ArrowRight size={16} aria-hidden="true" />
+                </Link>
+              </article>
+            ))}
+          </div>
+          <p className="spelling-note">
+            <strong>Y999, Y 999 or Y9999?</strong> People type the name in different ways, such as “Y 999”, “Y9999” or
+            “Y999 Game”. This website is about Y999. Apps and sites with a similar name may be run by someone else, so check
+            the spelling and web address before you download, register or log in.
+          </p>
+        </div>
+      </section>
+
+      <section className="section section--alt" aria-labelledby="popular-title">
         <div className="container">
           <div className="section__head">
             <div>

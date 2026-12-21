@@ -25,6 +25,11 @@ export const faqGroups = [
         answer:
           'No. This website is a guide and does not host any app or APK files. The Download buttons open the external Y999 site in a new tab. Before you install anything, read our safety steps for APK files and never use links sent by strangers.',
       },
+      {
+        question: 'Is Y9999 or Y 999 the same as Y999?',
+        answer:
+          '“Y 999” is usually just Y999 typed with a space. “Y9999” is often a typing mistake, but it could also be a different app or website that we have not checked. This website covers Y999 only, so always check the exact name and web address before you download or log in.',
+      },
     ],
   },
   {

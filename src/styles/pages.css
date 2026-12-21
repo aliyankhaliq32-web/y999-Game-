@@ -2201,3 +2201,18 @@
   margin-top: 24px;
   color: var(--text-2);
 }
+
+/* ---------- Home: quick links ---------- */
+.quick-link {
+  margin-top: 14px;
+}
+
+.spelling-note {
+  max-width: 80ch;
+  margin-top: 28px;
+  color: var(--text-2);
+}
+
+.spelling-note strong {
+  color: var(--white);
+}
