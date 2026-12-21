@@ -308,6 +308,27 @@ const QUICK_LINKS = [
   },
 ];
 
+// Each keyword links to the page that answers it.
+const KEYWORDS = [
+  { label: 'Y999 Game', to: '/about' },
+  { label: 'Y999 download', to: '/guide/how-to-download-safely' },
+  { label: 'Y999 app', to: '/guide/mobile-gaming-guide' },
+  { label: 'Y999 APK', to: '/guide/how-to-download-safely' },
+  { label: 'Y999 login', to: '/guide/how-to-login-securely' },
+  { label: 'Y999 register', to: '/guide/how-to-register-an-account' },
+  { label: 'Y999 bonus', to: '/guide/understanding-game-bonuses' },
+  { label: 'Y999 deposit', to: '/guide/how-to-deposit-safely' },
+  { label: 'Y999 games', to: '/games' },
+  { label: 'Y999 slot games', to: '/guide/understanding-slot-games' },
+  { label: 'Y999 card games', to: '/guide/card-games-explained' },
+  { label: 'Y999 fishing games', to: '/guide/fishing-games-explained' },
+  { label: 'Y999 mini games', to: '/guide/mini-games-quick-guide' },
+  { label: 'Y999 account security', to: '/guide/account-security-basics' },
+  { label: 'Y999 guide', to: '/guide' },
+  { label: 'Y 999', to: '/faq' },
+  { label: 'Y9999', to: '/faq' },
+];
+
 export default function Home() {
   usePageMeta({
     title: 'Y999 Game – App Download, Login & Registration Guide',
@@ -878,6 +899,24 @@ export default function Home() {
             </Button>
           </div>
           <MiniAccordion items={faqs.slice(0, 4)} />
+        </div>
+      </section>
+
+      <section className="section section--tight" aria-labelledby="keywords-title">
+        <div className="container">
+          <h2 id="keywords-title" className="section__title">
+            Y999 keywords and topics
+          </h2>
+          <p className="section__subtitle">Tap what you were searching for and go straight to the page that covers it.</p>
+          <ul className="keyword-list">
+            {KEYWORDS.map(({ label, to }) => (
+              <li key={label}>
+                <Link to={to}>
+                  <Search size={15} aria-hidden="true" /> {label}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
