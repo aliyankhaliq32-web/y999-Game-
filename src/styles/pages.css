@@ -2345,3 +2345,81 @@
   margin-bottom: 8px;
   font-size: 1.05rem;
 }
+
+/* ---------- Home: login & register banner ---------- */
+.account-banner {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 28px 32px;
+  border: 1px solid var(--green);
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(circle at 100% 0%, rgba(57, 255, 20, 0.14), transparent 50%),
+    var(--green-dark);
+  box-shadow: 0 0 34px -18px var(--green);
+}
+
+.account-banner__icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 72px;
+  height: 72px;
+  border: 1px solid var(--green);
+  border-radius: 20px;
+  background: var(--bg);
+  color: var(--green);
+}
+
+.account-banner__text {
+  flex: 1;
+}
+
+.account-banner__text h2 {
+  margin: 10px 0 6px;
+  font-size: clamp(1.3rem, 2.4vw, 1.7rem);
+}
+
+.account-banner__text p {
+  max-width: 620px;
+  margin-bottom: 10px;
+  color: var(--text-2);
+}
+
+.account-banner__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.account-banner__actions .btn {
+  gap: 8px;
+}
+
+@media (max-width: 900px) {
+  .account-banner {
+    flex-wrap: wrap;
+  }
+
+  .account-banner__actions {
+    width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .account-banner {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 24px 18px;
+  }
+
+  .account-banner__actions {
+    flex-direction: column;
+  }
+
+  .account-banner__actions .btn {
+    width: 100%;
+  }
+}
