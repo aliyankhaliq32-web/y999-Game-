@@ -357,35 +357,6 @@ export default function Home() {
     <>
       <Hero />
 
-      <section className="section section--tight" aria-labelledby="account-banner-title">
-        <div className="container">
-          <div className="account-banner">
-            <span className="account-banner__icon" aria-hidden="true">
-              <UserPlus size={32} />
-            </span>
-            <div className="account-banner__text">
-              <span className="eyebrow">New guide</span>
-              <h2 id="account-banner-title">Y999 Login and Registration Guide</h2>
-              <p>
-                Create your Y999 account and log in safely, with steps from real app screenshots and fixes for OTP and
-                password problems.
-              </p>
-              <Link to="/y999-login-register" className="text-link">
-                Read the full guide <ArrowRight size={16} aria-hidden="true" />
-              </Link>
-            </div>
-            <div className="account-banner__actions">
-              <DownloadLink href={LOGIN_URL} className="btn btn--outline btn--md" label="Login to Y999">
-                <LogIn size={18} aria-hidden="true" /> Y999 Login
-              </DownloadLink>
-              <DownloadLink href={REGISTER_URL} className="btn btn--primary btn--md" label="Register a Y999 account">
-                <UserPlus size={18} aria-hidden="true" /> Y999 Register
-              </DownloadLink>
-            </div>
-          </div>
-        </div>
-      </section>
-
       <section className="section section--alt" aria-labelledby="intro-title">
         <div className="container intro-grid">
           <div className="prose">
@@ -669,6 +640,35 @@ export default function Home() {
               </li>
             ))}
           </ol>
+        </div>
+      </section>
+
+      <section className="section section--tight" aria-labelledby="account-banner-title">
+        <div className="container">
+          <div className="account-banner">
+            <span className="account-banner__icon" aria-hidden="true">
+              <UserPlus size={32} />
+            </span>
+            <div className="account-banner__text">
+              <span className="eyebrow">New guide</span>
+              <h2 id="account-banner-title">Y999 Login and Registration Guide</h2>
+              <p>
+                Create your Y999 account and log in safely, with steps from real app screenshots and fixes for OTP and
+                password problems.
+              </p>
+              <Link to="/y999-login-register" className="text-link">
+                Read the full guide <ArrowRight size={16} aria-hidden="true" />
+              </Link>
+            </div>
+            <div className="account-banner__actions">
+              <DownloadLink href={LOGIN_URL} className="btn btn--outline btn--md" label="Login to Y999">
+                <LogIn size={18} aria-hidden="true" /> Y999 Login
+              </DownloadLink>
+              <DownloadLink href={REGISTER_URL} className="btn btn--primary btn--md" label="Register a Y999 account">
+                <UserPlus size={18} aria-hidden="true" /> Y999 Register
+              </DownloadLink>
+            </div>
+          </div>
         </div>
       </section>
 
