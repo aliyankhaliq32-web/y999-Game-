@@ -10,6 +10,7 @@ import Safety from './pages/Safety';
 import FAQ from './pages/FAQ';
 import About from './pages/About';
 import Contact from './pages/Contact';
+import LoginRegister from './pages/LoginRegister';
 import Legal from './pages/Legal';
 import NotFound from './pages/NotFound';
 
@@ -35,6 +36,7 @@ export default function App() {
           <Route path="/games" element={<Games />} />
           <Route path="/guide" element={<Guide />} />
           <Route path="/guide/:slug" element={<GuideArticle />} />
+          <Route path="/y999-login-register" element={<LoginRegister />} />
           <Route path="/safety" element={<Safety />} />
           <Route path="/faq" element={<FAQ />} />
           <Route path="/about" element={<About />} />

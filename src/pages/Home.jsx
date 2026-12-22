@@ -317,8 +317,10 @@ const KEYWORDS = [
   { label: 'Y999 Game', to: '/about' },
   { label: 'Y999 app', to: '/guide/mobile-gaming-guide' },
   { label: 'Y999 APK', to: '/guide/how-to-download-safely' },
-  { label: 'Y999 login', to: '/guide/how-to-login-securely' },
-  { label: 'Y999 register', to: '/guide/how-to-register-an-account' },
+  { label: 'Y999 login', to: '/y999-login-register' },
+  { label: 'Y999 register', to: '/y999-login-register' },
+  { label: 'Y999 sign up', to: '/guide/how-to-register-an-account' },
+  { label: 'Y999 forgot password', to: '/guide/how-to-login-securely' },
   { label: 'Y999 bonus', to: '/guide/understanding-game-bonuses' },
   { label: 'Y999 deposit', to: '/guide/how-to-deposit-safely' },
   { label: 'Y999 games', to: '/games' },
@@ -425,6 +427,11 @@ export default function Home() {
               </article>
             ))}
           </div>
+          <p className="quick-hub">
+            Want both in one place? Read the full{' '}
+            <Link to="/y999-login-register" className="inline-link">Y999 login and registration guide</Link>, with Login and
+            Register buttons.
+          </p>
           <p className="spelling-note">
             <strong>Y999, Y 999 or Y9999?</strong> People type the name in different ways, such as “Y 999”, “Y9999” or
             “Y999 Game”. This website is about Y999. Apps and sites with a similar name may be run by someone else, so check

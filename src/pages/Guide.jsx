@@ -11,6 +11,8 @@ import { guides, guideTopics } from '../data/guides';
 const START_HERE = ['how-to-get-started', 'exploring-game-categories', 'responsible-gaming'];
 const ACCOUNT_GUIDES = ['how-to-download-safely', 'how-to-register-an-account', 'how-to-login-securely', 'how-to-deposit-safely'];
 
+const HUB = '/y999-login-register';
+
 const BREADCRUMBS = [{ name: 'Game Guide', path: '/guide' }];
 
 export default function Guide() {
@@ -87,6 +89,7 @@ export default function Guide() {
               </h2>
               <p className="section__subtitle">
                 Step-by-step safety guides for the four things every new player does first on any gaming platform.
+                Want login and sign-up together? See the <Link to={HUB} className="inline-link">Y999 login and register guide</Link>.
               </p>
             </div>
           </div>

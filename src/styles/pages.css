@@ -2248,3 +2248,100 @@
 .keyword-list svg {
   color: var(--green);
 }
+
+/* ---------- Y999 login & register page ---------- */
+.auth-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.auth-cta__note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  color: var(--text-3);
+  font-size: 0.9rem;
+}
+
+.auth-intro {
+  margin-top: 28px;
+}
+
+.auth-steps {
+  margin-top: 40px;
+}
+
+.auth-steps__btn {
+  margin-top: 20px;
+  gap: 8px;
+}
+
+.auth-h2-icon {
+  vertical-align: -3px;
+  margin-right: 6px;
+  color: var(--green);
+}
+
+.auth-problems {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.auth-faq {
+  margin-top: 18px;
+}
+
+.auth-faq h3 {
+  font-size: 1.05rem;
+  margin-bottom: 6px;
+}
+
+.auth-faq p {
+  color: var(--text-2);
+}
+
+.auth-final {
+  margin-top: 40px;
+  flex-wrap: wrap;
+}
+
+.auth-final__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.quick-hub {
+  margin-top: 24px;
+  color: var(--text-2);
+}
+
+@media (max-width: 600px) {
+  .auth-problems {
+    grid-template-columns: 1fr;
+  }
+
+  .auth-cta,
+  .auth-final__actions {
+    flex-direction: column;
+  }
+
+  .auth-cta .btn,
+  .auth-final__actions .btn,
+  .auth-steps__btn {
+    width: 100%;
+  }
+}
+
+.auth-problem {
+  padding: 22px;
+}
+
+.auth-problem .card__title {
+  margin-bottom: 8px;
+  font-size: 1.05rem;
+}

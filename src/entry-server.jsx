@@ -12,6 +12,7 @@ export const siteUrl = SITE.url;
 export const routes = [
   '/',
   '/games',
+  '/y999-login-register',
   '/guide',
   ...guides.map((g) => `/guide/${g.slug}`),
   '/safety',
