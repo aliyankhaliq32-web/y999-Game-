@@ -86,6 +86,11 @@ export const guideSeo = {
   'how-to-deposit-safely': {
     title: 'How to Deposit Safely on Gaming Apps | Y999 Game Guide',
     description: 'Deposit safely on a gaming app: decide your limit, use only the official cashier, check fees, keep every receipt and avoid common payment scams.',
-    related: ['understanding-game-bonuses', 'responsible-gaming', 'how-to-login-securely'],
+    related: ['y999-jazzcash-easypaisa-deposit', 'understanding-game-bonuses', 'responsible-gaming'],
+  },
+  'y999-jazzcash-easypaisa-deposit': {
+    title: 'Y999 JazzCash & Easypaisa Deposit: Safe Steps',
+    description: 'How to make a Y999 deposit with JazzCash or Easypaisa: check accepted methods, approve the payment safely, keep your TID and avoid wallet scams.',
+    related: ['how-to-deposit-safely', 'how-to-login-securely', 'spotting-scams-and-fake-apps'],
   },
 };

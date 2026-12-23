@@ -740,6 +740,67 @@ export const guides = [
       'Keep receipts and turn on a deposit limit.',
     ],
   },
+  {
+    slug: 'y999-jazzcash-easypaisa-deposit',
+    image: 'guide-deposit',
+    title: 'Y999 JazzCash and Easypaisa Deposit Guide',
+    icon: Wallet,
+    topic: 'Account',
+    readTime: '6 min read',
+    excerpt: 'How to check which wallets Y999 accepts, the usual steps to deposit with JazzCash or Easypaisa, and how to avoid wallet scams.',
+    intro:
+      'JazzCash and Easypaisa are the mobile wallets most people in Pakistan use every day, so they are the first thing many players look for when making a Y999 deposit. This guide shows you how to check which payment methods the Y999 app accepts, the usual steps for paying from a mobile wallet, what to do if a payment does not show up, and the wallet scams to watch out for.',
+    sections: [
+      {
+        heading: 'First, check which methods Y999 accepts',
+        body: 'Payment methods can change, so do not rely on social media posts or chat messages. Log in to the Y999 app and open the deposit or wallet section to see the methods currently listed. Our screenshots of the app (December 2026) show promotions for NO Wallet deposits, and we have not yet confirmed JazzCash or Easypaisa inside the app. Only use JazzCash or Easypaisa if you can see it listed there.',
+      },
+      {
+        heading: 'Before you deposit',
+        body: 'Decide your spending limit first and only use money meant for entertainment. Make sure your JazzCash or Easypaisa account is active, has enough balance and is registered in your own name. Online gaming is for adults only, and the laws and your wallet’s own terms may limit payments for gaming, so check them before you pay.',
+      },
+      {
+        heading: 'Step 1: Open the deposit page in the Y999 app',
+        body: 'Log in to your Y999 account in the official app or website and open the deposit section from your wallet or balance. Never start a deposit from a link someone sends you on WhatsApp, Telegram or social media.',
+      },
+      {
+        heading: 'Step 2: Choose JazzCash or Easypaisa and enter the amount',
+        body: 'Pick your wallet from the list and type the amount. Check the minimum and maximum amounts, any fee and how long the deposit should take, as shown on the screen. If anything is unclear, ask Customer Service inside the app before you pay.',
+      },
+      {
+        heading: 'Step 3: Approve the payment in your own wallet app',
+        body: 'Mobile wallet payments are usually confirmed in your JazzCash or Easypaisa app, or with a PIN on a payment screen. Type your wallet PIN only in the official JazzCash or Easypaisa app, never in a chat or a form someone sends you, and check the amount and the receiver before you approve.',
+      },
+      {
+        heading: 'Step 4: Save your transaction ID',
+        body: 'After paying, your wallet shows a transaction ID (TID) and usually sends an SMS. Take a screenshot and keep both. Then check that the deposit appears in your Y999 balance.',
+      },
+      {
+        heading: 'Deposit not showing in your balance?',
+        body: 'Wait a few minutes and refresh, then check your JazzCash or Easypaisa history to confirm the money actually left your wallet. If it did, contact Customer Service from inside the Y999 app and share the transaction ID and screenshot. Do not pay again while you wait, and never pay anyone who offers to “release” your deposit for a fee.',
+      },
+      {
+        heading: 'JazzCash and Easypaisa scams to avoid',
+        body: 'Never send money to a personal JazzCash or Easypaisa number given by an “agent”, even if they offer a bonus. Never share your wallet PIN or one-time code with anyone. Be careful with fake “you have received money” SMS messages and callers asking you to send it back: always check your balance in the official wallet app first.',
+      },
+    ],
+    takeaways: [
+      'Check the deposit page inside the Y999 app to see which methods are accepted today.',
+      'Approve payments only in the official JazzCash or Easypaisa app, and never share your PIN.',
+      'Keep the transaction ID and a screenshot of every deposit.',
+      'Never pay personal wallet numbers or “agents”, and set your limit before you deposit.',
+    ],
+    appGuide: {
+      title: 'What the Y999 app shows about wallet deposits',
+      images: [{ name: 'app-wallet-promo', alt: 'Y999 promo banners for NO Wallet deposits and exclusive perks up to Rs 99,999', wide: true }],
+      steps: [
+        'The Y999 app shows promotion banners for deposits made with NO Wallet.',
+        'NO Wallet also appears as a “Binding registration” option on the sign-up screen.',
+        'To see whether JazzCash or Easypaisa is available, open the deposit section after you log in.',
+      ],
+      note: 'Based on screenshots of the Y999 app taken in December 2026. We have not confirmed JazzCash or Easypaisa in the app yet. Payment methods, limits and offers can change, so always check the app itself.',
+    },
+  },
 ];
 
 export const getGuide = (slug) => guides.find((g) => g.slug === slug);

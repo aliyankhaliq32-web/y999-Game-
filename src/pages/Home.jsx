@@ -324,6 +324,8 @@ const KEYWORDS = [
   { label: 'Y999 forgot password', to: '/guide/how-to-login-securely' },
   { label: 'Y999 bonus', to: '/guide/understanding-game-bonuses' },
   { label: 'Y999 deposit', to: '/guide/how-to-deposit-safely' },
+  { label: 'Y999 JazzCash deposit', to: '/guide/y999-jazzcash-easypaisa-deposit' },
+  { label: 'Y999 Easypaisa deposit', to: '/guide/y999-jazzcash-easypaisa-deposit' },
   { label: 'Y999 games', to: '/games' },
   { label: 'Y999 slot games', to: '/guide/understanding-slot-games' },
   { label: 'Y999 card games', to: '/guide/card-games-explained' },

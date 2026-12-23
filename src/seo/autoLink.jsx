@@ -18,6 +18,7 @@ const RULES = [
   [/official login page|log in to an account|when you log in|fake login screens/i, g('how-to-login-securely')],
   [/deposit limits?|deposit match offers|payments, deposits or withdrawals|spending limits?/i, g('how-to-deposit-safely')],
   [/scam tactics|links shared in chat groups|fraud patterns|running a scam|clicking links in messages|steal personal information/i, g('spotting-scams-and-fake-apps')],
+  [/JazzCash|Easypaisa/, g('y999-jazzcash-easypaisa-deposit')],
   [/free spins|loyalty or VIP rewards/i, g('understanding-game-bonuses')],
   [/slot games?/i, g('understanding-slot-games')],
   [/card games?/i, g('card-games-explained')],

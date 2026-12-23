@@ -24,7 +24,7 @@ const COLUMNS = [
     links: [
       { to: '/guide/how-to-download-safely', label: 'App Download Guide' },
       { to: '/y999-login-register', label: 'Y999 Login & Register' },
-      { to: '/guide/how-to-deposit-safely', label: 'How to Deposit Safely' },
+      { to: '/guide/y999-jazzcash-easypaisa-deposit', label: 'JazzCash & Easypaisa Deposit' },
       { to: '/guide/understanding-game-bonuses', label: 'Bonuses Explained' },
     ],
   },
